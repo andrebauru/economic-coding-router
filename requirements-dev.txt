@@ -1,0 +1,4 @@
+-r requirements.txt
+jsonschema>=4.20,<5
+pip-audit>=2.8,<3
+playwright>=1.50,<2

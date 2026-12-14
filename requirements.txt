@@ -1,0 +1,10 @@
+PySide6-Essentials>=6.7,<7
+fastapi>=0.115,<1
+httpx>=0.27,<1
+uvicorn>=0.34,<1
+
+pydantic>=2.10,<3
+pywin32>=308
+filelock>=3.16
+psutil>=6
+ruamel.yaml>=0.18,<1

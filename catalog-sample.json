@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-14",
+  "source": "https://openrouter.ai/api/v1/models",
+  "total": 466,
+  "accepted": 352,
+  "sample": {
+    "qwen/qwen4-35b-a3b": {
+      "name": "Qwen: Qwen4 35B A3B",
+      "pricing": {
+        "prompt": "0.000000024",
+        "completion": "0.000000144",
+        "input_cache_read": "0.0000000012"
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": null
+    },
+    "minimax/minimax-m4": {
+      "name": "MiniMax: MiniMax M4",
+      "pricing": {
+        "prompt": "0.0000008",
+        "completion": "0.0000031",
+        "input_cache_read": "0.00000005"
+      },
+      "context": 1000000,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": null
+    },
+    "z-ai/glm-5.4": {
+      "name": "Z.ai: GLM 5.4",
+      "pricing": {
+        "prompt": "0.0000014",
+        "completion": "0.0000044",
+        "input_cache_read": "0.00000026"
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": 1317
+    },
+    "google/gemini-4-neon": {
+      "name": "Google: Gemini 4 Neon",
+      "pricing": {
+        "prompt": "0.000003",
+        "completion": "0.000015",
+        "image": "0.000003",
+        "audio": "0.000003",
+        "input_audio_cache": "0.00000015",
+        "web_search": "0.014",
+        "internal_reasoning": "0.000015",
+        "input_cache_read": "0.00000015",
+        "input_cache_write": "0.0000000833333333333333"
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": 1384
+    },
+    "qwen/qwen4-max": {
+      "name": "Qwen: Qwen4 Max",
+      "pricing": {
+        "prompt": "0.000001425",
+        "completion": "0.000004275",
+        "input_cache_read": "0.00000007125",
+        "input_cache_write": "0.00000178125"
+      },
+      "context": 1000000,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": null
+    },
+    "google/gemini-4-carbon": {
+      "name": "Google: Gemini 4 Carbon",
+      "pricing": {
+        "prompt": "0.000004",
+        "completion": "0.00002",
+        "image": "0.000004",
+        "audio": "0.000004",
+        "input_audio_cache": "0.0000002",
+        "web_search": "0.014",
+        "internal_reasoning": "0.00002",
+        "input_cache_read": "0.0000002",
+        "input_cache_write": "0.000000375"
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": 1386
+    },
+    "moonshotai/kimi-k3.1-pro": {
+      "name": "MoonshotAI: Kimi K3.1 Pro",
+      "pricing": {
+        "prompt": "0.00000023",
+        "completion": "0.0000081",
+        "input_cache_read": "0.00000018"
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": 1375
+    },
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "pricing": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006",
+        "overrides": [
+          {
+            "utc_days": [
+              "saturday",
+              "sunday"
+            ],
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000003"
+          },
+          {
+            "utc_days": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday"
+            ],
+            "utc_start": 0,
+            "utc_end": 100,
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000003"
+          },
+          {
+            "utc_days": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday"
+            ],
+            "utc_start": 100,
+            "utc_end": 400,
+            "prompt": "0.0000003",
+            "completion": "0.0000012",
+            "input_cache_read": "0.000000006"
+          },
+          {
+            "utc_days": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday"
+            ],
+            "utc_start": 400,
+            "utc_end": 600,
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000003"
+          },
+          {
+            "utc_days": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday"
+            ],
+            "utc_start": 600,
+            "utc_end": 1000,
+            "prompt": "0.0000003",
+            "completion": "0.0000012",
+            "input_cache_read": "0.000000006"
+          },
+          {
+            "utc_days": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday"
+            ],
+            "utc_start": 1000,
+            "utc_end": 0,
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000003"
+          }
+        ]
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": 1339
+    },
+    "mistralai/mistral-large-4-0": {
+      "name": "Mistral: Mistral Large 4",
+      "pricing": {
+        "prompt": "0.0000007",
+        "completion": "0.0000021",
+        "input_cache_read": "0.00000007"
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": 1333
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "pricing": {
+        "prompt": "0.00000005",
+        "completion": "0.00000048",
+        "input_cache_read": "0.000000018"
+      },
+      "context": 1048576,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": null
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "name": "NVIDIA: Nemotron 3 Ultra (free)",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "context": 1000000,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": 1181
+    },
+    "google/gemma-4-26b-a4b-it:free": {
+      "name": "Google: Gemma 4 26B A4B  (free)",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "context": 262144,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": null
+    },
+    "google/gemma-4-31b-it:free": {
+      "name": "Google: Gemma 4 31B (free)",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "context": 262144,
+      "tools": "yes",
+      "coding_index": null,
+      "website_elo": null
+    }
+  }
+}

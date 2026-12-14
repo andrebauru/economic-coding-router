@@ -1,0 +1,27 @@
+test_autocomplete (test_router.Tests.test_autocomplete) ... ok
+test_dns (test_router.Tests.test_dns) ... ok
+test_errors_no_replay (test_router.Tests.test_errors_no_replay) ... ok
+test_health_auth (test_router.Tests.test_health_auth) ... ok
+test_reconnect_prices (test_router.Tests.test_reconnect_prices) ... ok
+test_recovery (test_router.Tests.test_recovery) ... WARNING:root:invalid settings
+WARNING:root:invalid settings
+WARNING:root:invalid settings
+WARNING:root:invalid models
+ok
+test_routing (test_router.Tests.test_routing) ... ok
+test_schema (test_router.Tests.test_schema) ... ok
+test_stream_tools_corrupt (test_router.Tests.test_stream_tools_corrupt) ... WARNING:root:invalid settings
+ok
+test_supervisor_limit (test_router.Tests.test_supervisor_limit) ... ERROR:root:server test
+ERROR:root:server test
+ERROR:root:server test
+ERROR:root:server test
+ok
+test_ui (test_router.Tests.test_ui) ... ok
+test_virtual (test_router.Tests.test_virtual) ... ok
+test_yaml (test_router.Tests.test_yaml) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.289s
+
+OK

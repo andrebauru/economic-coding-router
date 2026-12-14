@@ -1,0 +1,125 @@
+# Economic Coding Router
+
+[![Windows](https://img.shields.io/badge/Windows-Desktop-0078D4?logo=windows)](#english)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-local_API-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Qt](https://img.shields.io/badge/PySide6-System_Tray-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
+[![Continue](https://img.shields.io/badge/Continue-OpenAI_compatible-5C46FF)](https://docs.continue.dev/reference)
+[![OpenRouter](https://img.shields.io/badge/OpenRouter-routing-222222)](https://openrouter.ai/models)
+[![Validation](https://img.shields.io/badge/status-under_validation-orange)](TEST_REPORT.md)
+
+[English](#english) · [Português brasileiro](#portugues) · [Website](https://financeself.jp) · [hello@financeself.jp](mailto:hello@financeself.jp)
+
+<a id="english"></a>
+## English
+
+Economic Coding Router is a Windows tray application that connects Continue in VS Code to OpenRouter through a local FastAPI endpoint. Keep one address in your editor and choose a routing policy for coding, creative work, reasoning or review. The Python router classifies tasks locally without a second AI request.
+
+**Status: under validation.** The app uses a real upstream when configured. The included tests use simulated inference. Continuous operation and model quality still need longer and end-to-end checks. [Evidence and limitations](TEST_REPORT.md).
+
+### Install and launch
+
+Use Windows with an interactive desktop, Git, Python 3.12 and the Continue extension for VS Code. Run these commands in PowerShell.
+
+~~~powershell
+git clone https://github.com/andrebauru/economic-coding-router.git
+cd economic-coding-router
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+1. Create an [OpenRouter key](https://openrouter.ai/settings/keys). Set OPENROUTER_API_KEY in Windows **user environment variables** and launch from a new session. Never paste the key into source files or the Continue YAML.
+2. Run **Iniciar.cmd**. Allow the catalog to load. The local address is http://127.0.0.1:8000/v1. Keep port 8000 free.
+3. Select **Aplicar no Continue** to confirm a merge into ~/.continue/config.yaml with a backup. **Copiar YAML do Continue** copies a standalone configuration instead. Protect the clipboard and backups. The local bearer authorizes requests that can incur charges.
+4. Reload Continue, select the local configuration and choose **Economic Router · AUTO ECONOMIC**. Its model ID is economic-coder. Existing direct providers remain separate manual alternatives. Check the selected model before sending a request.
+5. Check metadata without inference using the command below. The ready endpoint describes the local service. Check inference_ready, valid, connected and issue as well. Model availability may remain unknown.
+
+~~~powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+~~~
+
+### Profiles and cost
+
+|Continue ID|Policy|Use|
+|---|---|---|
+|economic-coder|AUTO ECONOMIC|Detect coding, design, reasoning and security review tasks|
+|auto-coding|AUTO CODING|Prefer technical ratings|
+|auto-creative|AUTO CREATIVE|Prefer visual ratings for UI and landing pages|
+|auto-reasoning|AUTO REASONING|Favor reasoning support|
+|auto-security|AUTO SECURITY|Review tasks with tool support|
+|auto-free|AUTO FREE|Exclude positive catalog prices|
+|premium-manual|PREMIUM MANUAL|Require explicit premium approval and a fixed ID|
+|custom|CUSTOM|Use an approved fixed model|
+
+The legacy economic-router alias follows the active tray profile. Explicit virtual IDs override that selection for the request. Choose **Autorizar / avaliar modelo selecionado** to block or authorize an ID and provide technical and visual ratings from 0 (unknown) to 5. Saving a new paid approval can enable charges. Premium authorization is separate. Defaults consider three reviewed free IDs when available. New entries are never approved on price alone.
+
+The router checks compatibility, session affinity, ratings and estimated cost. No daily or monthly cap is enforced. Prices can change. Check **Consumo de créditos** for account totals and local estimates versus reported costs. Incomplete streams can still be billable. The app never automatically replays an inference. Compare total spend including corrections per completed task using the [quality protocol](QUALITY.md).
+
+### Desktop and troubleshooting
+
+- Close or minimize to hide. Click the tray icon to restore. Right-click for profiles, notifications and service controls. **Sair completamente** ends the managed processes. Closing VS Code does not stop the server.
+- Green means local service and upstream metadata checks succeeded. Yellow indicates a transition, degraded state or uncertainty. Red indicates a critical error. Gray means stopped. A successful catalog lookup alone does not verify a model.
+- Optional startup uses the current user's Windows Run key. Disable before moving the folder. Manual stop cancels automatic recovery for the session. Retry delays are 2, 4 and 8 seconds.
+- Inspect router.log and server.log under %LOCALAPPDATA%\EconomicCodingRouter. The same directory holds settings.json, models.json, usage.db, .bak mirrors, .corrupt diagnostics and DPAPI secrets. Protect local data. grace sets shutdown seconds (1–120), providers limits allowed providers, and notices controls notification categories.
+- Chat, Edit and Apply use chat completions. Agent needs compatible tools. Experimental autocomplete uses /v1/completions with AUTO FREE. Duplicate the YAML block under a new name, use roles [autocomplete] and useLegacyCompletionsEndpoint true. This adapter accepts a text prompt and optional suffix without native FIM. Actual extension behavior needs verification.
+
+<a id="portugues"></a>
+## Português brasileiro
+
+O Economic Coding Router conecta o Continue do VS Code ao OpenRouter por uma API local no Windows. Você pode escolher perfis para programação, design, raciocínio e revisão. A classificação roda em Python, sem chamada extra de IA. O supervisor mantém o servidor ativo mesmo se a interface fechar ou falhar.
+
+**Em homologação.** Os testes usam inferências simuladas. A estabilidade prolongada e a qualidade dos modelos ainda exigem validação. Consulte os [resultados e limitações](TEST_REPORT.md).
+
+### Instalação e primeiro uso
+
+Use Windows com sessão gráfica, Git, Python 3.12 e a extensão Continue no VS Code. Execute no PowerShell.
+
+~~~powershell
+git clone https://github.com/andrebauru/economic-coding-router.git
+cd economic-coding-router
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+1. Crie uma [chave OpenRouter](https://openrouter.ai/settings/keys). Configure OPENROUTER_API_KEY nas **variáveis de ambiente do usuário** no Windows. Abra uma nova sessão para carregar a variável. Não coloque a chave no código nem no YAML.
+2. Abra **Iniciar.cmd** e aguarde o catálogo. Mantenha a porta 8000 livre. A API fica em http://127.0.0.1:8000/v1.
+3. Clique em **Aplicar no Continue** e confirme a integração com backup de ~/.continue/config.yaml. Para um arquivo independente, use **Copiar YAML do Continue**. Proteja a área de transferência e os backups. A credencial local permite gerar solicitações com custo.
+4. Recarregue o Continue e selecione a configuração local e **Economic Router · AUTO ECONOMIC**. O ID é economic-coder. As alternativas diretas existentes continuam disponíveis por escolha manual. Confira o modelo selecionado antes de enviar.
+5. Verifique o estado sem gerar inferência. ready indica o serviço local. Confira também inference_ready, valid, connected e issue. A disponibilidade do modelo pode continuar desconhecida.
+
+~~~powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+~~~
+
+### Perfis e custos
+
+|ID no Continue|Perfil|Uso|
+|---|---|---|
+|economic-coder|AUTO ECONOMIC|Reconhecer programação, design, raciocínio e segurança|
+|auto-coding|AUTO CODING|Priorizar notas técnicas|
+|auto-creative|AUTO CREATIVE|Priorizar notas visuais para interfaces e landing pages|
+|auto-reasoning|AUTO REASONING|Favorecer suporte a raciocínio|
+|auto-security|AUTO SECURITY|Revisão com suporte a ferramentas|
+|auto-free|AUTO FREE|Excluir preços positivos no catálogo|
+|premium-manual|PREMIUM MANUAL|Exigir autorização premium e ID fixo|
+|custom|CUSTOM|Usar modelo fixo aprovado|
+
+O alias anterior economic-router segue a bandeja. Cada ID virtual escolhe o perfil da requisição. Use **Autorizar / avaliar modelo selecionado** para bloquear, aprovar e dar notas técnica e visual entre 0 (desconhecida) e 5. Aprovar modelos pagos pode gerar cobrança. A autorização premium é separada. Por padrão há três IDs gratuitos previamente selecionados, sujeitos à disponibilidade. Modelos novos não entram apenas por preço.
+
+O roteador considera compatibilidade, afinidade, notas e custo estimado. Não há limite obrigatório diário ou mensal. Preços podem mudar. Em **Consumo de créditos**, compare o total da conta com estimativas e custos informados localmente. Uma resposta interrompida pode ter sido cobrada. O aplicativo não repete inferências automaticamente. Compare o custo total com correções por tarefa concluída usando o [protocolo de qualidade](QUALITY.md).
+
+### Operação e diagnóstico
+
+- Fechar ou minimizar oculta a janela. Clique no ícone para restaurar e use o botão direito para controlar perfis, avisos e servidor. **Sair completamente** encerra os processos gerenciados. Fechar o VS Code não interrompe a API.
+- Verde indica serviço local e metadados upstream verificados. Amarelo indica transição, estado parcial ou desconhecido. Vermelho indica falha crítica e cinza indica parada. Acesso ao catálogo não garante disponibilidade de um modelo.
+- A inicialização opcional usa o registro do usuário atual. Desative antes de mover a pasta. A parada manual cancela a recuperação durante a sessão. As tentativas ocorrem após 2, 4 e 8 segundos.
+- Consulte router.log e server.log em %LOCALAPPDATA%\EconomicCodingRouter. Proteja settings.json, models.json, usage.db, cópias .bak, diagnósticos .corrupt e segredos DPAPI. O campo grace define o encerramento em segundos (1–120), providers restringe provedores e notices ajusta avisos.
+- Chat, Edit e Apply usam chat completions. Agent exige ferramentas compatíveis. O autocomplete experimental usa /v1/completions e AUTO FREE. Para testar, duplique o bloco YAML com outro nome, roles [autocomplete] e useLegacyCompletionsEndpoint true. Aceita prompt e sufixo opcional sem FIM nativo. Falta confirmação no editor real.
+
+## Documentation · Documentação
+
+[Architecture / Arquitetura](ARCHITECTURE.md) · [Models / Modelos](MODEL_AUDIT.md) · [Audit / Auditoria](AUDIT_REPORT.md) · [Tests / Testes](TEST_REPORT.md) · [Changes / Alterações](CHANGELOG.md)
+
+**Website:** [https://financeself.jp](https://financeself.jp)
+
+**Contact · Contato:** [hello@financeself.jp](mailto:hello@financeself.jp)
