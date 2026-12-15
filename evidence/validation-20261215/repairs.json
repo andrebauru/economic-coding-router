@@ -1,0 +1,8 @@
+{
+  "deepseek-javascript": "An event with the same timestamp must replace the prior event for its ID even if it is followed by an unrelated event in the input.",
+  "deepseek-landing": "Small text failed automated contrast checks. Give every displayed text element solid foreground and background color combinations that meet WCAG AA contrast, including menu indices and labels.",
+  "gemini-festival": "The first tab stop lacks a visible focus indicator and axe flagged two text elements for contrast. Give the CTA an obvious focus-visible outline and use sufficiently contrasting solid color pairs for button labels and schedule text.",
+  "gemini-rust": "The test with four Unicode scalars that use multiple bytes must return exactly the first three scalars. Short multibyte inputs and exactly three scalars must be returned in full.",
+  "kimi-security": "The proposed allowlist included a raw query string, which can contain credentials and personal data. Keep only normalized route templates and clearly safe metadata. Test that query values as well as tokens, cookies and personal data are absent.",
+  "nemotron-rust": "A short multibyte input such as é must be returned in full with no slicing panic. A mixed UTF-8 input with four scalars must return exactly the first three."
+}

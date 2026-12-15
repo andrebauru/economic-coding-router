@@ -1,0 +1,32 @@
+{
+  "deepseek-landing-0": {
+    "scores": [5, 4, 5, 4],
+    "pt": "Ilustração de xícara e vapor em CSS, composição editorial, hierarquia serifada e bom equilíbrio entre creme, carvão e vermelho. Dois elementos falharam no contraste detectado pelo axe.",
+    "en": "CSS cup and steam illustration, editorial composition, confident serif hierarchy and balanced cream, charcoal and red. Axe flagged two elements for contrast."
+  },
+  "deepseek-festival-0": {
+    "scores": [4, 4, 4, 5],
+    "pt": "Título sobreposto e ondas dão identidade ao cartaz. Azul-marinho, turquesa e coral se destacam. A grade deixa espaço vazio na segunda linha no tablet.",
+    "en": "Offset display type and CSS waves give the poster an identity. Navy, turquoise and coral work together. The tablet schedule grid leaves a gap on its second row."
+  },
+  "gemini-landing-r": {
+    "scores": [3, 4, 4, 4],
+    "pt": "Composição escura e dourada consistente, bom contraste e hierarquia tipográfica legível. A ilustração geométrica é simples e os cartões repetem o mesmo texto sensorial.",
+    "en": "Consistent charcoal and gold palette with good contrast and readable type hierarchy. The geometric illustration is simple, and the product cards repeat identical tasting notes."
+  },
+  "gemini-festival-r": {
+    "scores": [3, 3, 4, 4],
+    "pt": "Gradiente vivo e programação detalhada. O hero tem muito espaço vazio no tablet e o axe detectou dois problemas de contraste. O primeiro foco de teclado ficou sem indicador visível.",
+    "en": "Vivid headline gradient and detailed schedule. The tablet hero has extensive empty space. Axe identified two contrast violations, and the first keyboard focus lacked a visible indicator."
+  },
+  "gemini-festival-1": {
+    "scores": [4, 3, 4, 4],
+    "pt": "Título sobreposto e padrão de círculos formam um cartaz mais original. O foco ficou visível e o axe encontrou um problema de contraste remanescente. O hero ainda tem espaço vazio no tablet.",
+    "en": "Offset lettering and a circular pattern make the poster more distinctive. Focus became visible and axe found one remaining contrast issue. The tablet hero still has excess empty space."
+  },
+  "glm-festival-r": {
+    "scores": [4, 4, 4, 5],
+    "pt": "Cartaz centralizado com título em duas cores, uma onda ampla e botão amarelo bem destacado. A programação em uma coluna torna o tablet mais comprido.",
+    "en": "Centered poster with a two-color title, broad CSS wave and a prominent yellow button. A single-column schedule makes the tablet layout taller."
+  }
+}

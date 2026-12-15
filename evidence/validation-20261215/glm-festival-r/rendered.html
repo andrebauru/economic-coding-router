@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Azul · Festival de Jazz à Beira-Mar</title>
+<style>
+:root{--tinta:#0a1e3c;--areia:#f7efdd;--coral:#ff8552;--azul:#4db4e6;--verde:#39c8a0;--amarelo:#ffc94d}
+*{margin:0;box-sizing:border-box}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--tinta);color:var(--areia);line-height:1.55}
+.cartaz{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2rem;text-align:center;padding:3rem 1rem 22vh;position:relative;overflow:hidden;background:linear-gradient(180deg,#081631,var(--tinta) 60%,#0d2c52)}
+.selo{font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;border:2px solid var(--verde);color:var(--verde);padding:.4rem 1rem;border-radius:999px}
+h1{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;line-height:.9;font-size:clamp(3.4rem,14vw,10rem);letter-spacing:-.02em}
+h1 .az{color:var(--coral);display:block}
+h1 .ul{color:var(--azul);display:block}
+.risca{width:9rem;height:.6rem;background:var(--amarelo);border-radius:999px}
+.sub{max-width:34rem;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--areia)}
+.cta{display:inline-block;background:var(--amarelo);color:var(--tinta);font-family:"Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:1rem 2.4rem;border-radius:999px;font-size:1rem}
+.cta:hover{background:var(--coral);color:#fff}
+.cta:focus-visible{outline:3px solid var(--areia);outline-offset:4px}
+.mar{position:absolute;left:0;right:0;bottom:0;height:24vh;min-height:130px}
+.onda{position:absolute;bottom:-45%;width:200%;height:80%;border-radius:44% 46% 40% 44%/62% 56% 44% 56%;animation:mar 10s linear infinite}
+.onda:nth-child(1){background:var(--azul);opacity:.3;animation-duration:16s}
+.onda:nth-child(2){background:#1266a8;opacity:.55;animation-direction:reverse;animation-duration:12s}
+.onda:nth-child(3){background:var(--verde);opacity:.9}
+@keyframes mar{to{transform:translateX(-25%)}}
+@media (prefers-reduced-motion:reduce){.onda{animation:none}}
+main{max-width:56rem;margin:0 auto;padding:3rem 1.2rem 1rem}
+h2{font-family:"Arial Black",Arial,sans-serif;text-transform:uppercase;color:var(--coral);letter-spacing:.12em;font-size:clamp(1.6rem,5vw,2.6rem);margin-bottom:1.5rem}
+.agenda{list-style:none;display:grid;gap:1.2rem}
+.agenda li{background:#103056;border-left:.7rem solid var(--verde);border-radius:.6rem;padding:1.2rem 1.4rem}
+.agenda li:nth-child(2){border-left-color:var(--azul)}
+.agenda li:nth-child(3){border-left-color:var(--coral)}
+.agenda strong{font-family:"Arial Black",Arial,sans-serif;text-transform:uppercase;font-size:1.4rem;color:var(--amarelo);display:block}
+.agenda .hora{color:var(--areia);font-size:.95rem;letter-spacing:.05em}
+.agenda p{margin-top:.4rem;color:var(--areia)}
+footer{text-align:center;padding:2rem 1rem 3rem;font-size:.85rem;color:#b9c9dd}
+</style>
+</head>
+<body>
+<header class="cartaz">
+  <p class="selo">3ª edição · Praia de Iracema · Fortaleza · 12 a 14 de setembro</p>
+  <h1><span class="az">Maré</span><span class="ul">Azul</span></h1>
+  <div class="risca" role="presentation"></div>
+  <p class="sub">Três noites de jazz onde a cidade encontra o mar — entre o sol, a lua e a maré.</p>
+  <a class="cta" href="#menu">Ver programação</a>
+  <div class="mar" role="presentation">
+    <div class="onda"></div><div class="onda"></div><div class="onda"></div>
+  </div>
+</header>
+<main id="menu">
+  <section aria-labelledby="titulo-agenda">
+    <h2 id="titulo-agenda">Programação</h2>
+    <ul class="agenda">
+<li><strong>Sol</strong><span class='hora'>14:00 · Palco Areia</span><p>Jazz manouche e bossa nova ao pôr do sol.</p></li><li><strong>Lua</strong><span class='hora'>19:30 · Palco Píer</span><p>Bebop e baladas sob a lua cheia.</p></li><li><strong>Mar</strong><span class='hora'>22:00 · Palco Maré</span><p>Big band ao vivo no ritmo das ondas.</p></li>    </ul>
+  </section>
+</main>
+<footer><p>© 2025 Festival Maré Azul · Fortaleza, Ceará · Jazz à beira-mar</p></footer>
+</body>
+</html>

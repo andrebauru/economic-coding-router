@@ -6,7 +6,7 @@
 [![Qt](https://img.shields.io/badge/PySide6-System_Tray-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![Continue](https://img.shields.io/badge/Continue-OpenAI_compatible-5C46FF)](https://docs.continue.dev/reference)
 [![OpenRouter](https://img.shields.io/badge/OpenRouter-routing-222222)](https://openrouter.ai/models)
-[![Validation](https://img.shields.io/badge/status-under_validation-orange)](TEST_REPORT.md)
+[![Validation](https://img.shields.io/badge/status-preview-orange)](TEST_REPORT.md)
 
 [English](#english) · [Português brasileiro](#portugues) · [Website](https://financeself.jp) · [hello@financeself.jp](mailto:hello@financeself.jp)
 
@@ -51,7 +51,9 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 |premium-manual|PREMIUM MANUAL|Require explicit premium approval and a fixed ID|
 |custom|CUSTOM|Use an approved fixed model|
 
-The legacy economic-router alias follows the active tray profile. Explicit virtual IDs override that selection for the request. Choose **Autorizar / avaliar modelo selecionado** to block or authorize an ID and provide technical and visual ratings from 0 (unknown) to 5. Saving a new paid approval can enable charges. Premium authorization is separate. Defaults consider three reviewed free IDs when available. New entries are never approved on price alone.
+The legacy economic-router alias follows the active tray profile. Explicit virtual IDs override it per request. The local catalog refreshes about every six hours and includes OpenRouter's published Artificial Analysis and Design Arena scores where available. Routing combines compatibility, context, prices, reviewed quality, and recent SQLite delivery, speed and cost. Unknown outcomes and delivery signals carry no verified code quality. If evidence is sparse, compatible free models take priority.
+
+Use **Autorizar / avaliar modelo selecionado** to block or authorize a specific ID and record technical and visual ratings. **Econômico e equivalentes (pode cobrar)** explicitly extends approval to current and future compatible models whose advertised rates fit the selected reference at approval time. The API checks eligible provider rates before dispatch. Choosing a different authorization for that reference removes its scope. Existing ID approvals and separate premium approval retain their original meaning. The refresh uses [OpenRouter model metadata](https://openrouter.ai/docs/guides/overview/models) through GET requests.
 
 The router checks compatibility, session affinity, ratings and estimated cost. No daily or monthly cap is enforced. Prices can change. Check **Consumo de créditos** for account totals and local estimates versus reported costs. Incomplete streams can still be billable. The app never automatically replays an inference. Compare total spend including corrections per completed task using the [quality protocol](QUALITY.md).
 
@@ -104,7 +106,9 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 |premium-manual|PREMIUM MANUAL|Exigir autorização premium e ID fixo|
 |custom|CUSTOM|Usar modelo fixo aprovado|
 
-O alias anterior economic-router segue a bandeja. Cada ID virtual escolhe o perfil da requisição. Use **Autorizar / avaliar modelo selecionado** para bloquear, aprovar e dar notas técnica e visual entre 0 (desconhecida) e 5. Aprovar modelos pagos pode gerar cobrança. A autorização premium é separada. Por padrão há três IDs gratuitos previamente selecionados, sujeitos à disponibilidade. Modelos novos não entram apenas por preço.
+O alias anterior economic-router segue a bandeja. Cada ID virtual escolhe o perfil por requisição. O catálogo local é atualizado aproximadamente a cada seis horas e inclui os índices do Artificial Analysis e do Design Arena publicados pelo OpenRouter quando disponíveis. A seleção combina compatibilidade, contexto, preço, qualidade revisada e histórico recente de entrega, tempo e cobrança no SQLite. Resultados desconhecidos e sinais de entrega ficam separados da qualidade verificada do código. Com pouca evidência, modelos gratuitos compatíveis têm prioridade.
+
+Use **Autorizar / avaliar modelo selecionado** para bloquear ou aprovar um ID e registrar notas técnica e visual. **Econômico e equivalentes (pode cobrar)** estende explicitamente a aprovação a modelos atuais e futuros compatíveis dentro das tarifas anunciadas pela referência no momento da aprovação. A API verifica as tarifas dos provedores elegíveis antes do envio. Escolher outra autorização para a referência remove seu escopo. As aprovações existentes por ID e as permissões premium conservam seu significado. A atualização consulta [metadados de modelos do OpenRouter](https://openrouter.ai/docs/guides/overview/models) por GET.
 
 O roteador considera compatibilidade, afinidade, notas e custo estimado. Não há limite obrigatório diário ou mensal. Preços podem mudar. Em **Consumo de créditos**, compare o total da conta com estimativas e custos informados localmente. Uma resposta interrompida pode ter sido cobrada. O aplicativo não repete inferências automaticamente. Compare o custo total com correções por tarefa concluída usando o [protocolo de qualidade](QUALITY.md).
 

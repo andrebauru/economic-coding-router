@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kumo — Torrefação Japonesa</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#1a1a1a;--cream:#f4efe6;--red:#c1272d;--gold:#b8892b}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(193,39,45,.05),transparent 40%);pointer-events:none;z-index:0}
+header{padding:1.5rem 6vw;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.logo{font-family:'Courier New',monospace;font-weight:700;letter-spacing:.4em;font-size:1.1rem;text-transform:uppercase}
+.logo::before{content:"●";color:var(--red);margin-right:.5em}
+.tag{font-family:'Courier New',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.hero{min-height:88vh;display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center;padding:2rem 6vw 5rem;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.8rem,7vw,6rem);font-weight:400;line-height:.95;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--red);display:block}
+.hero p.lead{margin:1.8rem 0 2.5rem;font-size:clamp(1rem,1.6vw,1.25rem);max-width:32ch;opacity:.8}
+.cta{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 2rem;background:var(--ink);color:var(--cream);text-decoration:none;font-family:'Courier New',monospace;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;border-radius:2px;transition:transform .3s,background .3s}
+.cta:hover,.cta:focus{background:var(--red);transform:translateX(6px);outline:2px solid var(--gold);outline-offset:4px}
+.cta::after{content:"→";font-size:1.2rem}
+.art{position:relative;height:min(70vh,520px);display:grid;place-items:center}
+.cup{width:min(60%,280px);aspect-ratio:1/1.1;position:relative}
+.cup::before{content:"";position:absolute;inset:0 0 35% 0;background:var(--ink);border-radius:0 0 45% 45%/0 0 30% 30%;animation:steam 6s ease-in-out infinite}
+.cup::after{content:"";position:absolute;top:8%;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.steam{position:absolute;top:-12%;left:50%;width:4px;height:40%;background:linear-gradient(to top,rgba(26,26,26,.4),transparent);border-radius:50%;transform:translateX(-50%);filter:blur(2px);animation:rise 3.5s ease-in-out infinite}
+.steam:nth-child(2){left:38%;animation-delay:1s;height:35%}
+.steam:nth-child(3){left:62%;animation-delay:2s;height:32%}
+@keyframes rise{0%{transform:translate(-50%,10%) scaleY(.7);opacity:0}50%{opacity:.6}100%{transform:translate(-50%,-30%) scaleY(1.2);opacity:0}}
+@keyframes steam{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sun{position:absolute;top:5%;right:10%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,var(--red) 0%,var(--red) 55%,transparent 56%);opacity:.85}
+.sun::after{content:"";position:absolute;inset:-8px;border:1px solid var(--gold);border-radius:50%;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.15);opacity:.9}}
+.menu{padding:6rem 6vw;position:relative;z-index:1;background:linear-gradient(180deg,transparent,var(--ink) 3%,var(--ink) 97%,transparent);color:var(--cream)}
+.menu-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(244,239,230,.25)}
+.menu-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:400;font-style:italic}
+.menu-head span{font-family:'Courier New',monospace;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.menu ul{list-style:none;display:grid;gap:1.5rem}
+.menu li{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:baseline;padding-bottom:1.5rem;border-bottom:1px dashed rgba(244,239,230,.2);transition:padding-left .3s,color .3s}
+.menu li:hover{padding-left:1rem;color:var(--gold)}
+.menu li .num{font-family:'Courier New',monospace;font-size:.8rem;letter-spacing:.2em;color:red}
+.menu li h3{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:400;font-style:italic}
+.menu li .notes{font-size:.9rem;opacity:.65;font-family:'Courier New',monospace;margin-top:.3rem}
+.menu li .price{font-family:'Courier New',monospace;font-size:1.1rem;letter-spacing:.1em}
+footer{padding:3rem 6vw;text-align:center;font-family:'Courier New',monospace;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;opacity:.6;position:relative;z-index:1}
+@media(max-width:768px){
+.hero{grid-template-columns:1fr;min-height:auto;padding-bottom:3rem}
+.art{height:320px;order:-1}
+.hero h1{font-size:clamp(2.5rem,11vw,4rem)}
+.menu li{grid-template-columns:auto 1fr;gap:.5rem 1rem}
+.menu li .price{grid-column:2;text-align:left;color:var(--gold)}
+.menu{padding:4rem 6vw}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Kumo</div>
+  <div class="tag">Torrefação · Kyoto</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <h1 id="hero-title">Café <em>japonês</em> com alma de nuvem</h1>
+    <p class="lead">Grãos de origem única torrados a lenha, ao ritmo de Kyoto. Para beber devagar, como um haiku.</p>
+    <a class="cta" href="#menu">Ver menu</a>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cup">
+      <span class="steam"></span>
+      <span class="steam"></span>
+      <span class="steam"></span>
+    </div>
+  </div>
+</section>
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="menu-head">
+    <h2 id="menu-title">Origens de outono</h2>
+    <span>Lote 2024 · 3 seleções</span>
+  </div>
+  <ul>
+        <li>
+      <span class="num">01</span>
+      <div>
+        <h3>Uji</h3>
+        <div class="notes">Matcha · flor de cerejeira</div>
+      </div>
+      <span class="price">9€</span>
+    </li>
+        <li>
+      <span class="num">02</span>
+      <div>
+        <h3>Nara</h3>
+        <div class="notes">Cedro · caramelo escuro</div>
+      </div>
+      <span class="price">11€</span>
+    </li>
+        <li>
+      <span class="num">03</span>
+      <div>
+        <h3>Kobe</h3>
+        <div class="notes">Pêssego branco · mel</div>
+      </div>
+      <span class="price">13€</span>
+    </li>
+      </ul>
+</section>
+</main>
+<footer>Kumo · Torrefação artesanal · Envios para todo o país</footer>
+</body>
+</html>

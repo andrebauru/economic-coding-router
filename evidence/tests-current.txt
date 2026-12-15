@@ -1,0 +1,34 @@
+C:\Users\user\OneDrive\Programacao\opeerouter\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_adaptive (test_router.Tests.test_adaptive) ... ok
+test_autocomplete (test_router.Tests.test_autocomplete) ... ok
+test_catalog_price_overrides (test_router.Tests.test_catalog_price_overrides) ... ok
+test_continue_agent_and_apply (test_router.Tests.test_continue_agent_and_apply) ... ok
+test_dns (test_router.Tests.test_dns) ... ok
+test_errors_no_replay (test_router.Tests.test_errors_no_replay) ... ok
+test_health_auth (test_router.Tests.test_health_auth) ... ok
+test_local_stop (test_router.Tests.test_local_stop) ... ok
+test_quality_version (test_router.Tests.test_quality_version) ... ok
+test_rate_cooldown (test_router.Tests.test_rate_cooldown) ... ok
+test_reconnect_prices (test_router.Tests.test_reconnect_prices) ... ok
+test_recovery (test_router.Tests.test_recovery) ... WARNING:root:invalid settings
+WARNING:root:invalid settings
+WARNING:root:invalid settings
+WARNING:root:invalid models
+ok
+test_routing (test_router.Tests.test_routing) ... ok
+test_schema (test_router.Tests.test_schema) ... ok
+test_stream_tools_corrupt (test_router.Tests.test_stream_tools_corrupt) ... WARNING:root:invalid settings
+ok
+test_supervisor_limit (test_router.Tests.test_supervisor_limit) ... ERROR:root:server test
+ERROR:root:server test
+ERROR:root:server test
+ERROR:root:server test
+ok
+test_task_evidence (test_router.Tests.test_task_evidence) ... ok
+test_ui (test_router.Tests.test_ui) ... ok
+test_virtual (test_router.Tests.test_virtual) ... ok
+test_yaml (test_router.Tests.test_yaml) ... ok
+----------------------------------------------------------------------
+Ran 20 tests in 6.845s
+OK

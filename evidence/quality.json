@@ -1,0 +1,2841 @@
+{
+  "version": 1,
+  "models": {
+    "deepseek/deepseek-v4.1-flash": {
+      "python": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.00030454,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 2.894,
+            "returned": "deepseek/deepseek-v4.1-flash",
+            "cost": 0.00030454,
+            "tokens": 733,
+            "input": 110,
+            "output": 623,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.922,
+            "usd": 0.00025121,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.094,
+            "usd": 0.000249162,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.735,
+            "usd": 0.00025121,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "rust": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 4.297e-05,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 0.835,
+            "returned": "deepseek/deepseek-v4.1-flash",
+            "cost": 4.297e-05,
+            "tokens": 180,
+            "input": 101,
+            "output": 79,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 0.953,
+            "usd": 5.78e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.219,
+            "usd": 0.000248712,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 0.703,
+            "usd": 3.3672e-05,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "php": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.00062957,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 5.099,
+            "returned": "deepseek/deepseek-v4.1-flash",
+            "cost": 0.00062957,
+            "tokens": 1420,
+            "input": 121,
+            "output": 1299,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.437,
+            "usd": 0.00025176,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.765,
+            "usd": 0.000249712,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 0.875,
+            "usd": 9.7552e-05,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "ts": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0001754,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 1.989,
+            "returned": "deepseek/deepseek-v4.1-flash",
+            "cost": 0.0001754,
+            "tokens": 455,
+            "input": 100,
+            "output": 355,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.344,
+            "usd": 0.00010623,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.766,
+            "usd": 0.000195382,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.062,
+            "usd": 0.000231862,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "landing": {
+        "accepted": true,
+        "attempts": 2,
+        "usd": 0.00152597,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 8.132,
+            "returned": "deepseek/deepseek-v4.1-flash",
+            "cost": 0.00099114,
+            "tokens": 2210,
+            "input": 162,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 2.884,
+            "returned": "deepseek/deepseek-v4.1-flash",
+            "cost": 0.00053483,
+            "tokens": 1271,
+            "input": 175,
+            "output": 1096,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 10.312,
+            "usd": 0.00086821,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 7.515,
+            "usd": 0.000864114,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 6.531,
+            "usd": 0.000864114,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 11.171,
+            "usd": 0.00118816,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 9.953,
+            "usd": 0.00103072,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 8.094,
+            "usd": 0.001034432,
+            "unknown_cost": false,
+            "case": "festival"
+          }
+        ]
+      },
+      "security": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.00069824,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 8.883,
+            "returned": "deepseek/deepseek-v4.1-flash",
+            "cost": 0.00069824,
+            "tokens": 1555,
+            "input": 112,
+            "output": 1443,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 5.735,
+            "usd": 0.00037419,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.344,
+            "usd": 0.000372142,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 6.172,
+            "usd": 0.000372142,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "javascript": {
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "seconds": 0.969,
+        "usd": 6.119e-05,
+        "unknown_cost": false,
+        "case": "javascript",
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 0.906,
+            "usd": 4.295e-05,
+            "unknown_cost": false,
+            "case": "javascript"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.015,
+            "usd": 4.1382e-05,
+            "unknown_cost": false,
+            "case": "javascript"
+          }
+        ]
+      }
+    },
+    "moonshotai/kimi-k2.5": {
+      "python": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0090055,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 141.262,
+            "returned": "moonshotai/kimi-k2.5",
+            "cost": 0.0090055,
+            "tokens": 3675,
+            "input": 91,
+            "output": 3584,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 172.843,
+            "usd": 0.01133,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 202.875,
+            "usd": 0.01276,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 233.515,
+            "usd": 0.01398,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "rust": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.005252,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 83.75,
+            "returned": "moonshotai/kimi-k2.5",
+            "cost": 0.005252,
+            "tokens": 2164,
+            "input": 79,
+            "output": 2085,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 38.063,
+            "usd": 0.0021965,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 37.968,
+            "usd": 0.0022715,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 55.875,
+            "usd": 0.0032315,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "php": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.005913,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 93.51,
+            "returned": "moonshotai/kimi-k2.5",
+            "cost": 0.005913,
+            "tokens": 2446,
+            "input": 101,
+            "output": 2345,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 150.547,
+            "usd": 0.00932,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 92.719,
+            "usd": 0.00572,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 106.406,
+            "usd": 0.00653,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "ts": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.005084,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 81.96,
+            "returned": "moonshotai/kimi-k2.5",
+            "cost": 0.005084,
+            "tokens": 2096,
+            "input": 78,
+            "output": 2018,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 51.312,
+            "usd": 0.003081,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 51.359,
+            "usd": 0.0027685,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 73.406,
+            "usd": 0.004571,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "landing": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0062155,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 102.715,
+            "returned": "moonshotai/kimi-k2.5",
+            "cost": 0.0062155,
+            "tokens": 2599,
+            "input": 141,
+            "output": 2458,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 131.031,
+            "usd": 0.0080725,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 103.281,
+            "usd": 0.006275,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 79.156,
+            "usd": 0.0056825,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 82.938,
+            "usd": 0.0053315,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 112.594,
+            "usd": 0.007429,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 97.219,
+            "usd": 0.0059865,
+            "unknown_cost": false,
+            "case": "festival"
+          }
+        ]
+      },
+      "security": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.004219,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 74.269,
+            "returned": "moonshotai/kimi-k2.5",
+            "cost": 0.004219,
+            "tokens": 1762,
+            "input": 93,
+            "output": 1669,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 75.469,
+            "usd": 0.0048485,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 89.422,
+            "usd": 0.0052485,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 103.438,
+            "usd": 0.006751,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "javascript": {
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "seconds": 6.75,
+        "usd": 0.000446,
+        "unknown_cost": false,
+        "case": "javascript",
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.672,
+            "usd": 0.000226,
+            "unknown_cost": false,
+            "case": "javascript"
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 5.5,
+            "usd": 0.0003685,
+            "unknown_cost": false,
+            "case": "javascript"
+          }
+        ]
+      }
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "python": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 7.128,
+            "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "cost": 0,
+            "tokens": 386,
+            "input": 101,
+            "output": 285,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 12.625,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 6.453,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 10.344,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-python",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 1,
+            "seconds": 3.375,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "rust": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 9.458,
+            "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "cost": 0,
+            "tokens": 572,
+            "input": 88,
+            "output": 484,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 9.734,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 19.469,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 6.734,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-rust",
+            "accepted": true,
+            "attempts": 2,
+            "available": true,
+            "grade": 1,
+            "seconds": 20.485,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "php": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 10.32,
+            "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "cost": 0,
+            "tokens": 404,
+            "input": 114,
+            "output": 290,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 9.266,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 13.344,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 11.859,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-php",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 1,
+            "seconds": 3.219,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "ts": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 4.477,
+            "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "cost": 0,
+            "tokens": 341,
+            "input": 86,
+            "output": 255,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 5.219,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 13.437,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 33.062,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-ts",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 1,
+            "seconds": 2.407,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "landing": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 48.483,
+            "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "cost": 0,
+            "tokens": 2202,
+            "input": 154,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 41.09,
+            "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "cost": 0,
+            "tokens": 1957,
+            "input": 185,
+            "output": 1772,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 54.813,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 43.687,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 58.187,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 76.5,
+            "usd": 0,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 110.031,
+            "usd": 0,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 71.031,
+            "usd": 0,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "case": "20261215-landing",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 121.062,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-festival",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 114.687,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "security": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 12.033,
+            "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "cost": 0,
+            "tokens": 603,
+            "input": 101,
+            "output": 502,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 9.859,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 10.032,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 50.453,
+            "usd": 0,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-security",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 1,
+            "seconds": 16.015,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "javascript": {
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "seconds": 3.672,
+        "usd": 0,
+        "unknown_cost": false,
+        "case": "javascript",
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 11.203,
+            "usd": 0,
+            "unknown_cost": false,
+            "case": "javascript"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.766,
+            "usd": 0,
+            "unknown_cost": false,
+            "case": "javascript"
+          },
+          {
+            "case": "20261215-javascript",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 1,
+            "seconds": 3.046,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      }
+    },
+    "z-ai/glm-5.3-flash": {
+      "python": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 1.41606e-05,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 2.034,
+            "returned": "z-ai/glm-5.3-flash",
+            "cost": 1.41606e-05,
+            "tokens": 225,
+            "input": 91,
+            "output": 134,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.609,
+            "usd": 2.3416e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.515,
+            "usd": 1.7548e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.329,
+            "usd": 1.5592e-05,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-python",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 12.25,
+            "usd": 0.000380528,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "rust": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 6.923e-06,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 1.158,
+            "returned": "z-ai/glm-5.3-flash",
+            "cost": 6.923e-06,
+            "tokens": 130,
+            "input": 80,
+            "output": 50,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 0.875,
+            "usd": 6.5614e-06,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.11,
+            "usd": 6.8874e-06,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.531,
+            "usd": 1.01474e-05,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-rust",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 1,
+            "seconds": 7.015,
+            "usd": 7.9594e-05,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "php": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 1.61569e-05,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 1.949,
+            "returned": "z-ai/glm-5.3-flash",
+            "cost": 1.61569e-05,
+            "tokens": 254,
+            "input": 99,
+            "output": 155,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.281,
+            "usd": 1.78328e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.797,
+            "usd": 1.53878e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.937,
+            "usd": 1.40838e-05,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-php",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 13.406,
+            "usd": 0.000380864,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "ts": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 1.04837e-05,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 1.488,
+            "returned": "z-ai/glm-5.3-flash",
+            "cost": 1.04837e-05,
+            "tokens": 172,
+            "input": 77,
+            "output": 95,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.422,
+            "usd": 1.12631e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.437,
+            "usd": 9.3071e-06,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.516,
+            "usd": 1.02036e-05,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-ts",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 15.547,
+            "usd": 0.00037994,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "landing": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.0001719316,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 16.539,
+            "returned": "z-ai/glm-5.3-flash",
+            "cost": 0.0001719316,
+            "tokens": 2189,
+            "input": 141,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 400,
+            "elapsed": 0.3
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 14.516,
+            "usd": 0.0001370955,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 17.266,
+            "usd": 0.000151032,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 16.438,
+            "usd": 0.000141904,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-landing",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 36.407,
+            "usd": 0.00075946,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-festival",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 0.85,
+            "seconds": 24.984,
+            "usd": 0.000664038,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "security": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 3.97769e-05,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 5.429,
+            "returned": "z-ai/glm-5.3-flash",
+            "cost": 3.97769e-05,
+            "tokens": 541,
+            "input": 94,
+            "output": 447,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.203,
+            "usd": 2.99613e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.594,
+            "usd": 3.11023e-05,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 6.187,
+            "usd": 3.68888e-05,
+            "unknown_cost": false
+          },
+          {
+            "case": "20261215-security",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 49.406,
+            "usd": 0.000380654,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "javascript": {
+        "case": "20261215-javascript",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 36.219,
+        "usd": 0.00038078,
+        "unknown_cost": false,
+        "trials": []
+      }
+    },
+    "google/gemini-2.5-flash-lite": {
+      "python": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.0002828,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 4.019,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.0002431,
+            "tokens": 673,
+            "input": 87,
+            "output": 586,
+            "finish": "stop"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 1.006,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 3.97e-05,
+            "tokens": 187,
+            "input": 117,
+            "output": 70,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 5.656,
+            "usd": 0.0002102,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.906,
+            "usd": 0.0002106,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.485,
+            "usd": 0.000211,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "rust": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.000178,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 3.126,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.000178,
+            "tokens": 499,
+            "input": 72,
+            "output": 427,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.047,
+            "usd": 0.0002095,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.328,
+            "usd": 0.0002083,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.875,
+            "usd": 0.0001967,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "php": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0002287,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 4.325,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.0002287,
+            "tokens": 643,
+            "input": 95,
+            "output": 548,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.219,
+            "usd": 0.000211,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.516,
+            "usd": 0.0002102,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.547,
+            "usd": 0.0002118,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "ts": {
+        "accepted": true,
+        "attempts": 2,
+        "usd": 0.0002424,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 3.465,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.0001972,
+            "tokens": 547,
+            "input": 72,
+            "output": 475,
+            "finish": "stop"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 1.071,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 4.52e-05,
+            "tokens": 182,
+            "input": 92,
+            "output": 90,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.938,
+            "usd": 0.0001915,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.515,
+            "usd": 0.0001911,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.234,
+            "usd": 0.0001935,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "landing": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.0011497,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 14.75,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.0008238,
+            "tokens": 2160,
+            "input": 134,
+            "output": 2026,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 4.916,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.0003259,
+            "tokens": 946,
+            "input": 175,
+            "output": 771,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 8.547,
+            "usd": 0.0007277,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 12.235,
+            "usd": 0.0007237,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 11.672,
+            "usd": 0.0007237,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 13.157,
+            "usd": 0.0011186,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 8.953,
+            "usd": 0.0008626,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 10.031,
+            "usd": 0.0008426,
+            "unknown_cost": false,
+            "case": "festival"
+          }
+        ]
+      },
+      "security": {
+        "accepted": true,
+        "attempts": 2,
+        "usd": 0.0003584,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 4.088,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.0002399,
+            "tokens": 665,
+            "input": 87,
+            "output": 578,
+            "finish": "stop"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 2.145,
+            "returned": "google/gemini-2.5-flash-lite",
+            "cost": 0.0001185,
+            "tokens": 372,
+            "input": 101,
+            "output": 271,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.156,
+            "usd": 0.000251,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.407,
+            "usd": 0.0002954,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.469,
+            "usd": 0.000263,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "javascript": {
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "seconds": 2.296,
+        "usd": 0.0001691,
+        "unknown_cost": false,
+        "case": "javascript",
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.594,
+            "usd": 8.31e-05,
+            "unknown_cost": false,
+            "case": "javascript"
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 6.5,
+            "usd": 0.0006211,
+            "unknown_cost": false,
+            "case": "javascript"
+          }
+        ]
+      }
+    },
+    "minimax/minimax-m3": {
+      "python": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.00404647,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 7.219,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00202266,
+            "tokens": 2294,
+            "input": 246,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 4.428,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00202381,
+            "tokens": 2299,
+            "input": 251,
+            "output": 2048,
+            "finish": "length"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.25,
+            "usd": 0.00054787,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.921,
+            "usd": 0.00054787,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.344,
+            "usd": 0.00054787,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "rust": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.00092884,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 3.572,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00092884,
+            "tokens": 1147,
+            "input": 236,
+            "output": 911,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.657,
+            "usd": 0.00054557,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 5.547,
+            "usd": 0.00054557,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.344,
+            "usd": 0.00054557,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "php": {
+        "accepted": true,
+        "attempts": 2,
+        "usd": 0.00225372,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 10.54,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00202496,
+            "tokens": 2304,
+            "input": 256,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 0.751,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00022876,
+            "tokens": 436,
+            "input": 260,
+            "output": 176,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.125,
+            "usd": 0.00055017,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.312,
+            "usd": 0.00055017,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 2.391,
+            "usd": 0.00055017,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "ts": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.00122141,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 6.709,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00122141,
+            "tokens": 1451,
+            "input": 235,
+            "output": 1216,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.89,
+            "usd": 0.00054534,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 4.266,
+            "usd": 0.00054534,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 1.812,
+            "usd": 0.00054534,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "landing": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.00358232,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 8.514,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.0020337,
+            "tokens": 2342,
+            "input": 294,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 4.691,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00154862,
+            "tokens": 1858,
+            "input": 322,
+            "output": 1536,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 7.703,
+            "usd": 0.00178771,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 7.953,
+            "usd": 0.00178771,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 9.5,
+            "usd": 0.00178771,
+            "unknown_cost": false
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 15.922,
+            "usd": 0.00182389,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 15.532,
+            "usd": 0.00242581,
+            "unknown_cost": false,
+            "case": "festival"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 13.171,
+            "usd": 0.00178741,
+            "unknown_cost": false,
+            "case": "festival"
+          }
+        ]
+      },
+      "security": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.00115816,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 8.6,
+            "returned": "minimax/minimax-m3",
+            "cost": 0.00115816,
+            "tokens": 1395,
+            "input": 248,
+            "output": 1147,
+            "finish": "stop"
+          }
+        ],
+        "trials": [
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 3.5,
+            "usd": 0.00079409,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 6.078,
+            "usd": 0.00079409,
+            "unknown_cost": false
+          },
+          {
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "seconds": 5.0,
+            "usd": 0.00079409,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "javascript": {
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "seconds": 4.593,
+        "usd": 0.00026782,
+        "unknown_cost": false,
+        "case": "javascript",
+        "trials": [
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 0.828,
+            "usd": 0.00014494,
+            "unknown_cost": false,
+            "case": "javascript"
+          },
+          {
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "seconds": 0.782,
+            "usd": 0.00013726,
+            "unknown_cost": false,
+            "case": "javascript"
+          }
+        ]
+      }
+    },
+    "liquid/lfm-3-1.7b:free": {
+      "python": {
+        "accepted": false,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 7.346,
+            "returned": "liquid/lfm-3-1.7b:free",
+            "cost": 0,
+            "tokens": 2145,
+            "input": 97,
+            "output": 2048,
+            "finish": "length"
+          }
+        ]
+      },
+      "rust": {
+        "accepted": false,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 7.653,
+            "returned": "liquid/lfm-3-1.7b:free",
+            "cost": 0,
+            "tokens": 2136,
+            "input": 88,
+            "output": 2048,
+            "finish": "length"
+          }
+        ]
+      },
+      "php": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 6.937,
+            "returned": "liquid/lfm-3-1.7b:free",
+            "cost": 0,
+            "tokens": 2051,
+            "input": 105,
+            "output": 1946,
+            "finish": "stop"
+          }
+        ]
+      },
+      "ts": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 5.57,
+            "returned": "liquid/lfm-3-1.7b:free",
+            "cost": 0,
+            "tokens": 1590,
+            "input": 86,
+            "output": 1504,
+            "finish": "stop"
+          }
+        ]
+      },
+      "landing": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 8.736,
+            "returned": "liquid/lfm-3-1.7b:free",
+            "cost": 0,
+            "tokens": 2196,
+            "input": 148,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 8.073,
+            "returned": "liquid/lfm-3-1.7b:free",
+            "cost": 0,
+            "tokens": 2225,
+            "input": 177,
+            "output": 2048,
+            "finish": "length"
+          }
+        ],
+        "trials": []
+      },
+      "security": {
+        "accepted": false,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 9.719,
+            "returned": "liquid/lfm-3-1.7b:free",
+            "cost": 0,
+            "tokens": 1866,
+            "input": 99,
+            "output": 1767,
+            "finish": "stop"
+          }
+        ]
+      }
+    },
+    "nvidia/nemotron-3.5-lightning:free": {
+      "python": {
+        "accepted": false,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 16.255,
+            "returned": "nvidia/nemotron-3.5-lightning:free",
+            "cost": 0,
+            "tokens": 2149,
+            "input": 101,
+            "output": 2048,
+            "finish": "length"
+          }
+        ]
+      },
+      "rust": {
+        "accepted": true,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 15.046,
+            "returned": "nvidia/nemotron-3.5-lightning:free",
+            "cost": 0,
+            "tokens": 2032,
+            "input": 88,
+            "output": 1944,
+            "finish": "stop"
+          }
+        ]
+      },
+      "php": {
+        "accepted": false,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 23.034,
+            "returned": "nvidia/nemotron-3.5-lightning:free",
+            "cost": 0,
+            "tokens": 2162,
+            "input": 114,
+            "output": 2048,
+            "finish": "length"
+          }
+        ]
+      },
+      "ts": {
+        "accepted": false,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 20.24,
+            "returned": "nvidia/nemotron-3.5-lightning:free",
+            "cost": 0,
+            "tokens": 2134,
+            "input": 86,
+            "output": 2048,
+            "finish": "length"
+          }
+        ]
+      },
+      "landing": {
+        "accepted": false,
+        "attempts": 2,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 16.678,
+            "returned": "nvidia/nemotron-3.5-lightning:free",
+            "cost": 0,
+            "tokens": 2202,
+            "input": 154,
+            "output": 2048,
+            "finish": "length"
+          },
+          {
+            "correction": true,
+            "status": 200,
+            "elapsed": 20.531,
+            "returned": "nvidia/nemotron-3.5-lightning:free",
+            "cost": 0,
+            "tokens": 2232,
+            "input": 184,
+            "output": 2048,
+            "finish": "length"
+          }
+        ],
+        "trials": []
+      },
+      "security": {
+        "accepted": false,
+        "attempts": 1,
+        "usd": 0.0,
+        "runs": [
+          {
+            "correction": false,
+            "status": 200,
+            "elapsed": 17.389,
+            "returned": "nvidia/nemotron-3.5-lightning:free",
+            "cost": 0,
+            "tokens": 2149,
+            "input": 101,
+            "output": 2048,
+            "finish": "length"
+          }
+        ]
+      }
+    },
+    "google/gemma-4-31b-it:free": {},
+    "deepseek/deepseek-v4.1-flash-1214": {
+      "python": {
+        "case": "20261215-python",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 3.813,
+        "usd": 6.475e-05,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "rust": {
+        "case": "20261215-rust",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 3.782,
+        "usd": 5.332e-05,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "php": {
+        "case": "20261215-php",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 2.828,
+        "usd": 7.209e-05,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "ts": {
+        "case": "20261215-ts",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 2.235,
+        "usd": 3.762e-05,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "landing": {
+        "case": "20261215-landing",
+        "accepted": false,
+        "attempts": 2,
+        "available": true,
+        "grade": 0,
+        "seconds": 45.985,
+        "usd": 0.00260137,
+        "unknown_cost": false,
+        "trials": [
+          {
+            "case": "20261215-festival",
+            "accepted": true,
+            "attempts": 1,
+            "available": true,
+            "grade": 0.85,
+            "seconds": 27.938,
+            "usd": 0.00084954,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "security": {
+        "case": "20261215-security",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 10.36,
+        "usd": 0.000219,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "javascript": {
+        "case": "20261215-javascript",
+        "accepted": true,
+        "attempts": 2,
+        "available": true,
+        "grade": 1,
+        "seconds": 5.359999999999999,
+        "usd": 0.00034447000000000004,
+        "unknown_cost": false,
+        "trials": []
+      }
+    },
+    "google/gemini-3.5-flash-lite": {
+      "python": {
+        "case": "20261215-python",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 0.797,
+        "usd": 0.0004902,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "rust": {
+        "case": "20261215-rust",
+        "accepted": true,
+        "attempts": 2,
+        "available": true,
+        "grade": 1,
+        "seconds": 1.3119999999999998,
+        "usd": 0.0005374,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "php": {
+        "case": "20261215-php",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 0.719,
+        "usd": 0.0003976,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "ts": {
+        "case": "20261215-ts",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 0.719,
+        "usd": 0.0003732,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "landing": {
+        "case": "20261215-landing",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 0.75,
+        "seconds": 5.75,
+        "usd": 0.0069743,
+        "unknown_cost": false,
+        "trials": [
+          {
+            "case": "20261215-festival",
+            "accepted": false,
+            "attempts": 2,
+            "available": true,
+            "grade": 0,
+            "seconds": 10.780999999999999,
+            "usd": 0.011978099999999998,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "security": {
+        "case": "20261215-security",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 0.969,
+        "usd": 0.0005102,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "javascript": {
+        "case": "20261215-javascript",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 0.813,
+        "usd": 0.0004792,
+        "unknown_cost": false,
+        "trials": []
+      }
+    },
+    "moonshotai/kimi-k2.7-code": {
+      "python": {
+        "case": "20261215-python",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 32.953,
+        "usd": 0.00619094,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "rust": {
+        "case": "20261215-rust",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 6.375,
+        "usd": 0.00168588,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "php": {
+        "case": "20261215-php",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 23.937,
+        "usd": 0.00547274,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "ts": {
+        "case": "20261215-ts",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 14.219,
+        "usd": 0.00209125,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "landing": {
+        "case": "20261215-landing",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 79.188,
+        "usd": 0.01442294,
+        "unknown_cost": false,
+        "trials": [
+          {
+            "case": "20261215-festival",
+            "accepted": false,
+            "attempts": 1,
+            "available": false,
+            "grade": 0,
+            "seconds": 5.343,
+            "usd": 0,
+            "unknown_cost": true
+          }
+        ]
+      },
+      "security": {
+        "case": "20261215-security",
+        "accepted": true,
+        "attempts": 2,
+        "available": true,
+        "grade": 1,
+        "seconds": 72.73400000000001,
+        "usd": 0.010729180000000001,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "javascript": {
+        "case": "20261215-javascript",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 19.25,
+        "usd": 0.00323722,
+        "unknown_cost": false,
+        "trials": []
+      }
+    },
+    "minimax/minimax-m3.1-flash": {
+      "python": {
+        "case": "20261215-python",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 4.938,
+        "usd": 0.00029976,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "rust": {
+        "case": "20261215-rust",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 1.938,
+        "usd": 9.561e-05,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "php": {
+        "case": "20261215-php",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 5.469,
+        "usd": 0.00027231,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "ts": {
+        "case": "20261215-ts",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 2.141,
+        "usd": 0.000102435,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "landing": {
+        "case": "20261215-landing",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 24.844,
+        "usd": 0.00124416,
+        "unknown_cost": false,
+        "trials": [
+          {
+            "case": "20261215-festival",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 24.0,
+            "usd": 0.00124356,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "security": {
+        "case": "20261215-security",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 9.063,
+        "usd": 0.00036951,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "javascript": {
+        "case": "20261215-javascript",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 2.969,
+        "usd": 0.000104985,
+        "unknown_cost": false,
+        "trials": []
+      }
+    },
+    "recursive/flint-v1.1:free": {
+      "python": {
+        "case": "20261215-python",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 73.844,
+        "usd": 0,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "rust": {
+        "case": "20261215-rust",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 68.109,
+        "usd": 0,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "php": {
+        "case": "20261215-php",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 73.657,
+        "usd": 0,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "ts": {
+        "case": "20261215-ts",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 85.0,
+        "usd": 0,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "landing": {
+        "case": "20261215-landing",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 133.187,
+        "usd": 0,
+        "unknown_cost": false,
+        "trials": [
+          {
+            "case": "20261215-festival",
+            "accepted": false,
+            "attempts": 1,
+            "available": true,
+            "grade": 0,
+            "seconds": 153.406,
+            "usd": 0,
+            "unknown_cost": false
+          }
+        ]
+      },
+      "security": {
+        "case": "20261215-security",
+        "accepted": false,
+        "attempts": 1,
+        "available": true,
+        "grade": 0,
+        "seconds": 72.312,
+        "usd": 0,
+        "unknown_cost": false,
+        "trials": []
+      },
+      "javascript": {
+        "case": "20261215-javascript",
+        "accepted": true,
+        "attempts": 1,
+        "available": true,
+        "grade": 1,
+        "seconds": 39.016,
+        "usd": 0,
+        "unknown_cost": false,
+        "trials": []
+      }
+    }
+  }
+}

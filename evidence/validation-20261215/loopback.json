@@ -1,0 +1,181 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "ready": 200,
+  "unauthenticated_models": 401,
+  "authenticated_models": 200,
+  "ui_version": "2.0.0",
+  "probe_http_status": 429,
+  "requests": [
+    {
+      "id": 28,
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "estimated": 0.0,
+      "confirmed": null,
+      "profile": "AUTO FREE",
+      "task": "CODING",
+      "served": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_ms": 295,
+      "finish": "HTTP 429"
+    },
+    {
+      "id": 29,
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "estimated": 0.0,
+      "confirmed": null,
+      "profile": "AUTO FREE",
+      "task": "CODING",
+      "served": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_ms": 531,
+      "finish": "HTTP 429"
+    },
+    {
+      "id": 30,
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "estimated": 0.0,
+      "confirmed": null,
+      "profile": "AUTO FREE",
+      "task": "CREATIVE",
+      "served": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_ms": 172,
+      "finish": "HTTP 429"
+    }
+  ],
+  "cooldown_sequence": [
+    {
+      "operation": "chat",
+      "status": 429,
+      "events": 0,
+      "done": false,
+      "tool_calls": false,
+      "ledger": [
+        {
+          "id": 31,
+          "model": "google/gemma-4-26b-a4b-it:free",
+          "estimated": 0.0,
+          "confirmed": null,
+          "profile": "AUTO FREE",
+          "task": "CODING",
+          "served": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "elapsed_ms": 218,
+          "finish": "HTTP 429"
+        }
+      ]
+    },
+    {
+      "operation": "edit",
+      "status": 429,
+      "events": 0,
+      "done": false,
+      "tool_calls": false,
+      "ledger": [
+        {
+          "id": 32,
+          "model": "google/gemma-4-31b-it:free",
+          "estimated": 0.0,
+          "confirmed": null,
+          "profile": "AUTO FREE",
+          "task": "CODING",
+          "served": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "elapsed_ms": 295,
+          "finish": "HTTP 429"
+        }
+      ]
+    },
+    {
+      "operation": "tool",
+      "status": 200,
+      "events": 17,
+      "done": true,
+      "tool_calls": true,
+      "ledger": [
+        {
+          "id": 33,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "estimated": 0.0,
+          "confirmed": 0.0,
+          "profile": "AUTO FREE",
+          "task": "CODING",
+          "served": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "input_tokens": 245,
+          "output_tokens": 53,
+          "elapsed_ms": 1312,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "operation": "apply",
+      "status": 200,
+      "events": 16,
+      "done": true,
+      "tool_calls": false,
+      "ledger": [
+        {
+          "id": 34,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "estimated": 0.0,
+          "confirmed": 0.0,
+          "profile": "AUTO FREE",
+          "task": "CODING",
+          "served": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "input_tokens": 50,
+          "output_tokens": 51,
+          "elapsed_ms": 1530,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "operation": "chat",
+      "status": 200,
+      "events": 22,
+      "done": true,
+      "ledger": [
+        {
+          "id": 35,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "estimated": 0.0,
+          "confirmed": 0.0,
+          "profile": "AUTO FREE",
+          "task": "CODING",
+          "served": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "input_tokens": 37,
+          "output_tokens": 63,
+          "elapsed_ms": 1875,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "operation": "edit",
+      "status": 200,
+      "events": 32,
+      "done": true,
+      "ledger": [
+        {
+          "id": 36,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "estimated": 0.0,
+          "confirmed": 0.0,
+          "profile": "AUTO FREE",
+          "task": "CODING",
+          "served": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "input_tokens": 39,
+          "output_tokens": 116,
+          "elapsed_ms": 3796,
+          "finish": "stop"
+        }
+      ]
+    }
+  ]
+}

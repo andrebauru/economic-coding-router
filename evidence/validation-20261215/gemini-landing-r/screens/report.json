@@ -1,0 +1,106 @@
+[
+  {
+    "width": 360,
+    "load_ms": 342.59,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        2000,
+        2000,
+        2000,
+        4000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "document_height": 2458,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 768,
+    "load_ms": 211.51,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        2000,
+        2000,
+        2000,
+        4000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "document_height": 2017,
+      "axe": {
+        "violations": [],
+        "incomplete": []
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "load_ms": 168.99,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        2000,
+        2000,
+        2000,
+        4000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "document_height": 1672,
+      "axe": {
+        "violations": [],
+        "incomplete": []
+      }
+    }
+  }
+]

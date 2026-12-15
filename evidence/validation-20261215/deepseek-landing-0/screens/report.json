@@ -1,0 +1,134 @@
+[
+  {
+    "width": 360,
+    "load_ms": 406.95,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        5000,
+        6000,
+        3500,
+        3500,
+        3500
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "Georgia, \"Times New Roman\", serif",
+      "document_height": 1703,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 14
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 768,
+    "load_ms": 154.58,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        5000,
+        6000,
+        3500,
+        3500,
+        3500
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "Georgia, \"Times New Roman\", serif",
+      "document_height": 1695,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 14
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "load_ms": 233.83,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        5000,
+        6000,
+        3500,
+        3500,
+        3500
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "Georgia, \"Times New Roman\", serif",
+      "document_height": 1716,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 14
+          }
+        ]
+      }
+    }
+  }
+]

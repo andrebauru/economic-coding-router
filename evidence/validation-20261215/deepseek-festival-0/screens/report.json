@@ -1,0 +1,113 @@
+[
+  {
+    "width": 360,
+    "load_ms": 350.81,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        30000,
+        22000,
+        14000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "\"Arial Black\", \"Trebuchet MS\", sans-serif",
+      "document_height": 1316,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 768,
+    "load_ms": 128.51,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        30000,
+        22000,
+        14000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "\"Arial Black\", \"Trebuchet MS\", sans-serif",
+      "document_height": 1383,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "load_ms": 161.81,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        30000,
+        22000,
+        14000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "\"Arial Black\", \"Trebuchet MS\", sans-serif",
+      "document_height": 1429,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 4
+          }
+        ]
+      }
+    }
+  }
+]

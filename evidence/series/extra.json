@@ -1,0 +1,1202 @@
+{
+  "deepseek-0-festival": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "task": "festival",
+    "trial": 0,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 11.171,
+    "provider": "Wafer",
+    "returned": "deepseek/deepseek-v4.1-flash",
+    "finish": "stop",
+    "cost": 0.00118816,
+    "usage": {
+      "prompt_tokens": 128,
+      "completion_tokens": 2462,
+      "total_tokens": 2590,
+      "cost": 0.00118816,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00118816,
+        "upstream_inference_prompt_cost": 6.4e-06,
+        "upstream_inference_completions_cost": 0.00118176
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": false,
+    "reason": "contract"
+  },
+  "deepseek-0-javascript": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "task": "javascript",
+    "trial": 0,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 0.969,
+    "provider": "Wafer",
+    "returned": "deepseek/deepseek-v4.1-flash",
+    "finish": "stop",
+    "cost": 6.119e-05,
+    "usage": {
+      "prompt_tokens": 91,
+      "completion_tokens": 118,
+      "total_tokens": 209,
+      "cost": 6.119e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.119e-05,
+        "upstream_inference_prompt_cost": 4.55e-06,
+        "upstream_inference_completions_cost": 5.664e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-1-festival": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "task": "festival",
+    "trial": 1,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 9.953,
+    "provider": "Wafer",
+    "returned": "deepseek/deepseek-v4.1-flash",
+    "finish": "stop",
+    "cost": 0.00103072,
+    "usage": {
+      "prompt_tokens": 128,
+      "completion_tokens": 2134,
+      "total_tokens": 2262,
+      "cost": 0.00103072,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00103072,
+        "upstream_inference_prompt_cost": 6.4e-06,
+        "upstream_inference_completions_cost": 0.00102432
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-1-javascript": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "task": "javascript",
+    "trial": 1,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 0.906,
+    "provider": "Wafer",
+    "returned": "deepseek/deepseek-v4.1-flash",
+    "finish": "stop",
+    "cost": 4.295e-05,
+    "usage": {
+      "prompt_tokens": 91,
+      "completion_tokens": 80,
+      "total_tokens": 171,
+      "cost": 4.295e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 4.295e-05,
+        "upstream_inference_prompt_cost": 4.55e-06,
+        "upstream_inference_completions_cost": 3.84e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-2-festival": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "task": "festival",
+    "trial": 2,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 8.094,
+    "provider": "Wafer",
+    "returned": "deepseek/deepseek-v4.1-flash",
+    "finish": "stop",
+    "cost": 0.001034432,
+    "usage": {
+      "prompt_tokens": 128,
+      "completion_tokens": 2146,
+      "total_tokens": 2274,
+      "cost": 0.001034432,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 64,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.001034432,
+        "upstream_inference_prompt_cost": 4.352e-06,
+        "upstream_inference_completions_cost": 0.00103008
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-2-javascript": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "task": "javascript",
+    "trial": 2,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 1.015,
+    "provider": "Wafer",
+    "returned": "deepseek/deepseek-v4.1-flash",
+    "finish": "stop",
+    "cost": 4.1382e-05,
+    "usage": {
+      "prompt_tokens": 91,
+      "completion_tokens": 81,
+      "total_tokens": 172,
+      "cost": 4.1382e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 64,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 4.1382e-05,
+        "upstream_inference_prompt_cost": 2.502e-06,
+        "upstream_inference_completions_cost": 3.888e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-0-festival": {
+    "model": "google/gemini-2.5-flash-lite",
+    "task": "festival",
+    "trial": 0,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 13.157,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-2.5-flash-lite",
+    "finish": "stop",
+    "cost": 0.0011186,
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 2765,
+      "total_tokens": 2891,
+      "cost": 0.0011186,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0011186,
+        "upstream_inference_prompt_cost": 1.26e-05,
+        "upstream_inference_completions_cost": 0.001106
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-0-javascript": {
+    "model": "google/gemini-2.5-flash-lite",
+    "task": "javascript",
+    "trial": 0,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 2.296,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-2.5-flash-lite",
+    "finish": "stop",
+    "cost": 0.0001691,
+    "usage": {
+      "prompt_tokens": 91,
+      "completion_tokens": 400,
+      "total_tokens": 491,
+      "cost": 0.0001691,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001691,
+        "upstream_inference_prompt_cost": 9.1e-06,
+        "upstream_inference_completions_cost": 0.00016
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": false,
+    "reason": "AssertionError"
+  },
+  "gemini-1-festival": {
+    "model": "google/gemini-2.5-flash-lite",
+    "task": "festival",
+    "trial": 1,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 8.953,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-2.5-flash-lite",
+    "finish": "stop",
+    "cost": 0.0008626,
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 2125,
+      "total_tokens": 2251,
+      "cost": 0.0008626,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008626,
+        "upstream_inference_prompt_cost": 1.26e-05,
+        "upstream_inference_completions_cost": 0.00085
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-1-javascript": {
+    "model": "google/gemini-2.5-flash-lite",
+    "task": "javascript",
+    "trial": 1,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 1.594,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-2.5-flash-lite",
+    "finish": "stop",
+    "cost": 8.31e-05,
+    "usage": {
+      "prompt_tokens": 91,
+      "completion_tokens": 185,
+      "total_tokens": 276,
+      "cost": 8.31e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 8.31e-05,
+        "upstream_inference_prompt_cost": 9.1e-06,
+        "upstream_inference_completions_cost": 7.4e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-2-festival": {
+    "model": "google/gemini-2.5-flash-lite",
+    "task": "festival",
+    "trial": 2,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 10.031,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-2.5-flash-lite",
+    "finish": "stop",
+    "cost": 0.0008426,
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 2075,
+      "total_tokens": 2201,
+      "cost": 0.0008426,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008426,
+        "upstream_inference_prompt_cost": 1.26e-05,
+        "upstream_inference_completions_cost": 0.00083
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-2-javascript": {
+    "model": "google/gemini-2.5-flash-lite",
+    "task": "javascript",
+    "trial": 2,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 6.5,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-2.5-flash-lite",
+    "finish": "length",
+    "cost": 0.0006211,
+    "usage": {
+      "prompt_tokens": 91,
+      "completion_tokens": 1530,
+      "total_tokens": 1621,
+      "cost": 0.0006211,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006211,
+        "upstream_inference_prompt_cost": 9.1e-06,
+        "upstream_inference_completions_cost": 0.000612
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": false,
+    "reason": "length"
+  },
+  "glm-0-festival": {
+    "model": "z-ai/glm-5.3-flash",
+    "task": "festival",
+    "trial": 0,
+    "status": 400,
+    "cap": 4096,
+    "elapsed": 0.032,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "cost": null,
+    "usage": {},
+    "accepted": false,
+    "reason": 400
+  },
+  "glm-0-javascript": {
+    "model": "z-ai/glm-5.3-flash",
+    "task": "javascript",
+    "trial": 0,
+    "status": 400,
+    "cap": 1536,
+    "elapsed": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "cost": null,
+    "usage": {},
+    "accepted": false,
+    "reason": 400
+  },
+  "glm-1-festival": {
+    "model": "z-ai/glm-5.3-flash",
+    "task": "festival",
+    "trial": 1,
+    "status": 400,
+    "cap": 4096,
+    "elapsed": 0.094,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "cost": null,
+    "usage": {},
+    "accepted": false,
+    "reason": 400
+  },
+  "glm-1-javascript": {
+    "model": "z-ai/glm-5.3-flash",
+    "task": "javascript",
+    "trial": 1,
+    "status": 400,
+    "cap": 1536,
+    "elapsed": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "cost": null,
+    "usage": {},
+    "accepted": false,
+    "reason": 400
+  },
+  "glm-2-festival": {
+    "model": "z-ai/glm-5.3-flash",
+    "task": "festival",
+    "trial": 2,
+    "status": 400,
+    "cap": 4096,
+    "elapsed": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "cost": null,
+    "usage": {},
+    "accepted": false,
+    "reason": 400
+  },
+  "glm-2-javascript": {
+    "model": "z-ai/glm-5.3-flash",
+    "task": "javascript",
+    "trial": 2,
+    "status": 400,
+    "cap": 1536,
+    "elapsed": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "cost": null,
+    "usage": {},
+    "accepted": false,
+    "reason": 400
+  },
+  "kimi-0-festival": {
+    "model": "moonshotai/kimi-k2.5",
+    "task": "festival",
+    "trial": 0,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 82.938,
+    "provider": "SiliconFlow",
+    "returned": "moonshotai/kimi-k2.5",
+    "finish": "stop",
+    "cost": 0.0053315,
+    "usage": {
+      "prompt_tokens": 133,
+      "completion_tokens": 2106,
+      "total_tokens": 2239,
+      "cost": 0.0053315,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0053315,
+        "upstream_inference_prompt_cost": 6.65e-05,
+        "upstream_inference_completions_cost": 0.005265
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-0-javascript": {
+    "model": "moonshotai/kimi-k2.5",
+    "task": "javascript",
+    "trial": 0,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 6.75,
+    "provider": "SiliconFlow",
+    "returned": "moonshotai/kimi-k2.5",
+    "finish": "stop",
+    "cost": 0.000446,
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 159,
+      "total_tokens": 256,
+      "cost": 0.000446,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000446,
+        "upstream_inference_prompt_cost": 4.85e-05,
+        "upstream_inference_completions_cost": 0.0003975
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-1-festival": {
+    "model": "moonshotai/kimi-k2.5",
+    "task": "festival",
+    "trial": 1,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 112.594,
+    "provider": "SiliconFlow",
+    "returned": "moonshotai/kimi-k2.5",
+    "finish": "stop",
+    "cost": 0.007429,
+    "usage": {
+      "prompt_tokens": 133,
+      "completion_tokens": 2945,
+      "total_tokens": 3078,
+      "cost": 0.007429,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.007429,
+        "upstream_inference_prompt_cost": 6.65e-05,
+        "upstream_inference_completions_cost": 0.0073625
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": false,
+    "reason": "contract"
+  },
+  "kimi-1-javascript": {
+    "model": "moonshotai/kimi-k2.5",
+    "task": "javascript",
+    "trial": 1,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 3.672,
+    "provider": "SiliconFlow",
+    "returned": "moonshotai/kimi-k2.5",
+    "finish": "stop",
+    "cost": 0.000226,
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 71,
+      "total_tokens": 168,
+      "cost": 0.000226,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000226,
+        "upstream_inference_prompt_cost": 4.85e-05,
+        "upstream_inference_completions_cost": 0.0001775
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-2-festival": {
+    "model": "moonshotai/kimi-k2.5",
+    "task": "festival",
+    "trial": 2,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 97.219,
+    "provider": "SiliconFlow",
+    "returned": "moonshotai/kimi-k2.5",
+    "finish": "stop",
+    "cost": 0.0059865,
+    "usage": {
+      "prompt_tokens": 133,
+      "completion_tokens": 2368,
+      "total_tokens": 2501,
+      "cost": 0.0059865,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0059865,
+        "upstream_inference_prompt_cost": 6.65e-05,
+        "upstream_inference_completions_cost": 0.00592
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-2-javascript": {
+    "model": "moonshotai/kimi-k2.5",
+    "task": "javascript",
+    "trial": 2,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 5.5,
+    "provider": "SiliconFlow",
+    "returned": "moonshotai/kimi-k2.5",
+    "finish": "stop",
+    "cost": 0.0003685,
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 128,
+      "total_tokens": 225,
+      "cost": 0.0003685,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003685,
+        "upstream_inference_prompt_cost": 4.85e-05,
+        "upstream_inference_completions_cost": 0.00032
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": false,
+    "reason": "AssertionError"
+  },
+  "minimax-0-festival": {
+    "model": "minimax/minimax-m3",
+    "task": "festival",
+    "trial": 0,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 15.922,
+    "provider": "CoreWeave",
+    "returned": "minimax/minimax-m3",
+    "finish": "stop",
+    "cost": 0.00182389,
+    "usage": {
+      "prompt_tokens": 275,
+      "completion_tokens": 1834,
+      "total_tokens": 2109,
+      "cost": 0.00182389,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00182389,
+        "upstream_inference_prompt_cost": 6.325e-05,
+        "upstream_inference_completions_cost": 0.00176064
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-0-javascript": {
+    "model": "minimax/minimax-m3",
+    "task": "javascript",
+    "trial": 0,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 4.593,
+    "provider": "CoreWeave",
+    "returned": "minimax/minimax-m3",
+    "finish": "stop",
+    "cost": 0.00026782,
+    "usage": {
+      "prompt_tokens": 242,
+      "completion_tokens": 221,
+      "total_tokens": 463,
+      "cost": 0.00026782,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00026782,
+        "upstream_inference_prompt_cost": 5.566e-05,
+        "upstream_inference_completions_cost": 0.00021216
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-1-festival": {
+    "model": "minimax/minimax-m3",
+    "task": "festival",
+    "trial": 1,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 15.532,
+    "provider": "CoreWeave",
+    "returned": "minimax/minimax-m3",
+    "finish": "stop",
+    "cost": 0.00242581,
+    "usage": {
+      "prompt_tokens": 275,
+      "completion_tokens": 2461,
+      "total_tokens": 2736,
+      "cost": 0.00242581,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00242581,
+        "upstream_inference_prompt_cost": 6.325e-05,
+        "upstream_inference_completions_cost": 0.00236256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-1-javascript": {
+    "model": "minimax/minimax-m3",
+    "task": "javascript",
+    "trial": 1,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 0.828,
+    "provider": "CoreWeave",
+    "returned": "minimax/minimax-m3",
+    "finish": "stop",
+    "cost": 0.00014494,
+    "usage": {
+      "prompt_tokens": 242,
+      "completion_tokens": 93,
+      "total_tokens": 335,
+      "cost": 0.00014494,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00014494,
+        "upstream_inference_prompt_cost": 5.566e-05,
+        "upstream_inference_completions_cost": 8.928e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-2-festival": {
+    "model": "minimax/minimax-m3",
+    "task": "festival",
+    "trial": 2,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 13.171,
+    "provider": "CoreWeave",
+    "returned": "minimax/minimax-m3",
+    "finish": "stop",
+    "cost": 0.00178741,
+    "usage": {
+      "prompt_tokens": 275,
+      "completion_tokens": 1796,
+      "total_tokens": 2071,
+      "cost": 0.00178741,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00178741,
+        "upstream_inference_prompt_cost": 6.325e-05,
+        "upstream_inference_completions_cost": 0.00172416
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-2-javascript": {
+    "model": "minimax/minimax-m3",
+    "task": "javascript",
+    "trial": 2,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 0.782,
+    "provider": "CoreWeave",
+    "returned": "minimax/minimax-m3",
+    "finish": "stop",
+    "cost": 0.00013726,
+    "usage": {
+      "prompt_tokens": 242,
+      "completion_tokens": 85,
+      "total_tokens": 327,
+      "cost": 0.00013726,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00013726,
+        "upstream_inference_prompt_cost": 5.566e-05,
+        "upstream_inference_completions_cost": 8.16e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-0-festival": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "festival",
+    "trial": 0,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 76.5,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "cost": 0,
+    "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 2462,
+      "total_tokens": 2607,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-0-javascript": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "javascript",
+    "trial": 0,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 3.672,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "cost": 0,
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 70,
+      "total_tokens": 175,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-1-festival": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "festival",
+    "trial": 1,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 110.031,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "cost": 0,
+    "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 3491,
+      "total_tokens": 3636,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": false,
+    "reason": "contract"
+  },
+  "nemotron-1-javascript": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "javascript",
+    "trial": 1,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 11.203,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "cost": 0,
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 126,
+      "total_tokens": 231,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-2-festival": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "festival",
+    "trial": 2,
+    "status": 200,
+    "cap": 4096,
+    "elapsed": 71.031,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "cost": 0,
+    "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 2667,
+      "total_tokens": 2812,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": false,
+    "reason": "contract"
+  },
+  "nemotron-2-javascript": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "javascript",
+    "trial": 2,
+    "status": 200,
+    "cap": 1536,
+    "elapsed": 4.766,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "cost": 0,
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 114,
+      "total_tokens": 219,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "accepted": true,
+    "reason": "pass"
+  }
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "width": 360,
+    "load_ms": 236.12,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        12000,
+        8000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "system-ui, -apple-system, sans-serif",
+      "document_height": 2173,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 768,
+    "load_ms": 108.49,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        12000,
+        8000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "system-ui, -apple-system, sans-serif",
+      "document_height": 1838,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "load_ms": 98.08,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        12000,
+        8000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "system-ui, -apple-system, sans-serif",
+      "document_height": 1580,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      }
+    }
+  }
+]

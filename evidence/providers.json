@@ -1,0 +1,986 @@
+{
+  "deepseek": [
+    {
+      "name": "relace/prime",
+      "price": {
+        "prompt": "0.00000002",
+        "completion": "0.00000084",
+        "input_cache_read": "0.000000019",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "wafer/us",
+      "price": {
+        "prompt": "0.00000005",
+        "completion": "0.00000048",
+        "input_cache_read": "0.000000018",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "inference-net/us",
+      "price": {
+        "prompt": "0.000000103",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000008",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "inference-net/fp8",
+      "price": {
+        "prompt": "0.000000103",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000008",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "particle-ai/global",
+      "price": {
+        "prompt": "0.00000011",
+        "completion": "0.00000048",
+        "input_cache_read": "0.000000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "deepinfra/fp8/flex",
+      "price": {
+        "prompt": "0.000000112",
+        "completion": "0.000000336",
+        "input_cache_read": "0.00000000336",
+        "discount": 0.3
+      },
+      "reasoning": true
+    },
+    {
+      "name": "river",
+      "price": {
+        "prompt": "0.00000012",
+        "completion": "0.00000048",
+        "input_cache_read": "0.0000000024",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "reka",
+      "price": {
+        "prompt": "0.00000012",
+        "completion": "0.00000064",
+        "input_cache_read": "0.000000008",
+        "discount": 0.2
+      },
+      "reasoning": true
+    },
+    {
+      "name": "coreweave/fp8",
+      "price": {
+        "prompt": "0.00000013",
+        "completion": "0.00000059",
+        "input_cache_read": "0.000000002",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "deepinfra/fp8",
+      "price": {
+        "prompt": "0.00000014",
+        "completion": "0.00000042",
+        "input_cache_read": "0.0000000042",
+        "discount": 0.3
+      },
+      "reasoning": true
+    },
+    {
+      "name": "relace/fp4",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000002",
+        "input_cache_read": "0.00000002",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/spot",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "alibaba",
+      "price": {
+        "prompt": "0.00000018",
+        "completion": "0.00000072",
+        "input_cache_read": "0.0000000036",
+        "discount": 0,
+        "overrides": [
+          {
+            "utc_start": 0,
+            "utc_end": 1400,
+            "prompt": "0.00000018",
+            "completion": "0.00000072",
+            "input_cache_read": "0.0000000036"
+          },
+          {
+            "utc_start": 1400,
+            "utc_end": 0,
+            "prompt": "0.00000009",
+            "completion": "0.00000036",
+            "input_cache_read": "0.0000000018"
+          }
+        ]
+      },
+      "reasoning": true
+    },
+    {
+      "name": "wafer/mxfp4",
+      "price": {
+        "prompt": "0.00000019",
+        "completion": "0.00000065",
+        "input_cache_read": "0.000000012",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "cohere/fp8",
+      "price": {
+        "prompt": "0.000000195",
+        "completion": "0.00000066",
+        "input_cache_read": "0.000000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "ionstream",
+      "price": {
+        "prompt": "0.0000002",
+        "completion": "0.0000007",
+        "input_cache_read": "0.000000015",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "deepinfra/fp8/priority",
+      "price": {
+        "prompt": "0.00000021",
+        "completion": "0.00000063",
+        "input_cache_read": "0.0000000063",
+        "discount": 0.3
+      },
+      "reasoning": true
+    },
+    {
+      "name": "crusoe/fp8",
+      "price": {
+        "prompt": "0.0000002117",
+        "completion": "0.000000876",
+        "input_cache_read": "0.00000000511",
+        "discount": 0.27
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/us/spot",
+      "price": {
+        "prompt": "0.000000225",
+        "completion": "0.0000009",
+        "input_cache_read": "0.0000000045",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "digitalocean",
+      "price": {
+        "prompt": "0.000000225",
+        "completion": "0.0000009",
+        "input_cache_read": "0.0000000045",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "makora/fp8",
+      "price": {
+        "prompt": "0.00000026",
+        "completion": "0.00000117",
+        "input_cache_read": "0.0000000058",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "featherless/fp8",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "google-vertex/global",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "baidu/fp8",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "baseten/us",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000007",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "together",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "siliconflow/fp8",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "modal",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "baseten",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000007",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "parasail/fp8",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "venice/fp8",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.0000000075",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "together/us",
+      "price": {
+        "prompt": "0.000000375",
+        "completion": "0.0000015",
+        "input_cache_read": "0.0000000075",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "parasail/fast",
+      "price": {
+        "prompt": "0.00000045",
+        "completion": "0.0000018",
+        "input_cache_read": "0.000000009",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/us",
+      "price": {
+        "prompt": "0.00000045",
+        "completion": "0.0000018",
+        "input_cache_read": "0.000000009",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "crusoe/fp8/fast",
+      "price": {
+        "prompt": "0.00000058",
+        "completion": "0.0000024",
+        "input_cache_read": "0.000000014",
+        "discount": 0
+      },
+      "reasoning": true
+    }
+  ],
+  "glm": [
+    {
+      "name": "relace/fp4",
+      "price": {
+        "prompt": "0.0000000356",
+        "completion": "0.0000000815",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/spot/flex",
+      "price": {
+        "prompt": "0.0000000375",
+        "completion": "0.000000125",
+        "input_cache_read": "0.0000000075",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "wafer/us",
+      "price": {
+        "prompt": "0.000000042",
+        "completion": "0.000000184",
+        "input_cache_read": "0.000000041",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "pareto-inference/nvfp4",
+      "price": {
+        "prompt": "0.0000000585",
+        "completion": "0.000000235",
+        "input_cache_read": "0.0000000156",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "darkbloom/fp4",
+      "price": {
+        "prompt": "0.000000065",
+        "completion": "0.00000018",
+        "input_cache_read": "0.000000012",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "wafer/nvfp4",
+      "price": {
+        "prompt": "0.000000065",
+        "completion": "0.00000024",
+        "input_cache_read": "0.000000064",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "pearl-research/fp4",
+      "price": {
+        "prompt": "0.00000007",
+        "completion": "0.00000024",
+        "input_cache_read": "0.000000015",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "cohere/nvfp4",
+      "price": {
+        "prompt": "0.000000074",
+        "completion": "0.00000024",
+        "input_cache_read": "0.00000002",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/spot",
+      "price": {
+        "prompt": "0.000000075",
+        "completion": "0.00000025",
+        "input_cache_read": "0.000000015",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/flex",
+      "price": {
+        "prompt": "0.000000075",
+        "completion": "0.00000025",
+        "input_cache_read": "0.000000015",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "kt",
+      "price": {
+        "prompt": "0.000000075",
+        "completion": "0.00000025",
+        "input_cache_read": "0.000000015",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "near-ai/fp8",
+      "price": {
+        "prompt": "0.00000008",
+        "completion": "0.0000005",
+        "input_cache_read": "0.000000012",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "particle-ai/global",
+      "price": {
+        "prompt": "0.0000001",
+        "completion": "0.00000035",
+        "input_cache_read": "0.00000002",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "siliconflow/fp8",
+      "price": {
+        "prompt": "0.0000001",
+        "completion": "0.0000004",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "particle-ai/nvfp4",
+      "price": {
+        "prompt": "0.00000011",
+        "completion": "0.0000006",
+        "input_cache_read": "0.00000002",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/us/spot",
+      "price": {
+        "prompt": "0.0000001125",
+        "completion": "0.000000375",
+        "input_cache_read": "0.0000000225",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "digitalocean",
+      "price": {
+        "prompt": "0.0000001125",
+        "completion": "0.000000375",
+        "input_cache_read": "0.0000000225",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "inference-net/us",
+      "price": {
+        "prompt": "0.000000115",
+        "completion": "0.00000028",
+        "input_cache_read": "0.000000023",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "inference-net/fp4",
+      "price": {
+        "prompt": "0.000000115",
+        "completion": "0.00000028",
+        "input_cache_read": "0.000000023",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "baseten/fp8",
+      "price": {
+        "prompt": "0.0000001155",
+        "completion": "0.000000385",
+        "input_cache_read": "0.0000000231",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "coreweave/nvfp4",
+      "price": {
+        "prompt": "0.00000012",
+        "completion": "0.00000038",
+        "input_cache_read": "0.00000002",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "river",
+      "price": {
+        "prompt": "0.00000012",
+        "completion": "0.0000004",
+        "input_cache_read": "0.000000024",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "crusoe/fp4",
+      "price": {
+        "prompt": "0.00000012",
+        "completion": "0.0000004",
+        "input_cache_read": "0.000000024",
+        "discount": 0.2
+      },
+      "reasoning": true
+    },
+    {
+      "name": "inceptron/fp8",
+      "price": {
+        "prompt": "0.00000012",
+        "completion": "0.0000005",
+        "input_cache_read": "0.000000035",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "makora/fp4",
+      "price": {
+        "prompt": "0.00000014",
+        "completion": "0.00000029",
+        "input_cache_read": "0.000000024",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "modelrun/fp4",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "baidu/fp8",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "doubleword/fp4",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "mistral/fp8",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "nebius/fp4",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "modal/fp4",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "friendli/zdr",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "together",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "parasail/fp8",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "venice",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "deepinfra/fp4",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "z-ai/fp8",
+      "price": {
+        "prompt": "0.00000015",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000003",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "sail-research/us",
+      "price": {
+        "prompt": "0.000000175",
+        "completion": "0.000000625",
+        "input_cache_read": "0.0000000225",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "sail-research/fp4",
+      "price": {
+        "prompt": "0.000000175",
+        "completion": "0.000000625",
+        "input_cache_read": "0.0000000225",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "together/us",
+      "price": {
+        "prompt": "0.0000001875",
+        "completion": "0.000000625",
+        "input_cache_read": "0.0000000375",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "parasail/fast",
+      "price": {
+        "prompt": "0.0000001875",
+        "completion": "0.000000625",
+        "input_cache_read": "0.0000000375",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "fireworks/us",
+      "price": {
+        "prompt": "0.000000225",
+        "completion": "0.00000075",
+        "input_cache_read": "0.000000045",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "reka",
+      "price": {
+        "prompt": "0.000000225",
+        "completion": "0.00000075",
+        "input_cache_read": "0.000000045",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "morph/turbo",
+      "price": {
+        "prompt": "0.000000395",
+        "completion": "0.000001295",
+        "input_cache_read": "0.000000079",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "particle-ai/nvfp4/fast",
+      "price": {
+        "prompt": "0.0000004",
+        "completion": "0.0000013",
+        "input_cache_read": "0.00000008",
+        "discount": 0
+      },
+      "reasoning": true
+    }
+  ],
+  "minimax": [
+    {
+      "name": "deepinfra/fp8/flex",
+      "price": {
+        "prompt": "0.000000224",
+        "completion": "0.00000088",
+        "input_cache_read": "0.0000000448",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "coreweave/fp4",
+      "price": {
+        "prompt": "0.00000023",
+        "completion": "0.00000096",
+        "input_cache_read": "0.00000005",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "deepinfra/fp8",
+      "price": {
+        "prompt": "0.00000028",
+        "completion": "0.0000011",
+        "input_cache_read": "0.000000056",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "parasail/fp8",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.00000006",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "minimax",
+      "price": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.00000006",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "parasail/fast",
+      "price": {
+        "prompt": "0.00000045",
+        "completion": "0.0000018",
+        "input_cache_read": "0.00000009",
+        "discount": 0
+      },
+      "reasoning": true
+    }
+  ],
+  "gemini": [
+    {
+      "name": "google-ai-studio/flex",
+      "price": {
+        "prompt": "0.00000005",
+        "completion": "0.0000002",
+        "image": "0.00000005",
+        "audio": "0.00000015",
+        "input_audio_cache": "0.000000015",
+        "web_search": "0.014",
+        "internal_reasoning": "0.0000002",
+        "input_cache_read": "0.000000005",
+        "input_cache_write": "0.0000000416666666666667",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "google-ai-studio",
+      "price": {
+        "prompt": "0.0000001",
+        "completion": "0.0000004",
+        "image": "0.0000001",
+        "audio": "0.0000003",
+        "input_audio_cache": "0.00000003",
+        "web_search": "0.014",
+        "internal_reasoning": "0.0000004",
+        "input_cache_read": "0.00000001",
+        "input_cache_write": "0.0000000833333333333333",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "google-ai-studio/priority",
+      "price": {
+        "prompt": "0.00000018",
+        "completion": "0.00000072",
+        "image": "0.00000018",
+        "audio": "0.00000054",
+        "input_audio_cache": "0.000000054",
+        "web_search": "0.014",
+        "internal_reasoning": "0.00000072",
+        "input_cache_read": "0.000000018",
+        "input_cache_write": "0.00000015",
+        "discount": 0
+      },
+      "reasoning": true
+    }
+  ],
+  "kimi": [
+    {
+      "name": "siliconflow/int4",
+      "price": {
+        "prompt": "0.0000005",
+        "completion": "0.0000025",
+        "input_cache_read": "0.00000015",
+        "discount": 0
+      },
+      "reasoning": true
+    },
+    {
+      "name": "amazon-bedrock/us-east-2",
+      "price": {
+        "prompt": "0.0000006",
+        "completion": "0.000003",
+        "discount": 0
+      },
+      "reasoning": true
+    }
+  ],
+  "nemotron": [
+    {
+      "name": "nvidia",
+      "price": {
+        "prompt": "0",
+        "completion": "0",
+        "discount": 0
+      },
+      "reasoning": true
+    }
+  ]
+}

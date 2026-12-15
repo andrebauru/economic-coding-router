@@ -1,4 +1,20 @@
-# Auditoria / Audit · 2026-12-14
+# Auditoria / Audit · 2026-12-15
+
+## Matriz atual / Current matrix
+
+|Escopo / Scope|Evidência / Evidence|Estado e lacuna / Status and gap|
+|---|---|---|
+|Continue · Chat, Agent, Edit, Apply, SSE, tools|[Painel e SQLite / Panel and SQLite](TEST_REPORT.md)|Painel real isolado em 14/12 para AUTO FREE. Rechecagem HTTP em 15/12. Demais perfis validados por catálogo e mocks. / Live isolated AUTO FREE panel on December 14, HTTP recheck on December 15. Other profiles checked by catalog and mocks.|
+|Custos / Accounting|[SQLite atual / Current SQLite](evidence/validation-20261215/loopback.json) · [Comparação / Comparison](QUALITY.md)|Custo zero confirmado no painel histórico e nos fluxos HTTP com Nemotron de 15/12. Custos pagos medidos na comparação direta. / Confirmed zero for the historical panel and December 15 live HTTP Nemotron streams. Paid metering used the direct comparison. Paid panel reconciliation remains open.|
+|Seleção e catálogo / Routing and catalog|[routing.py](routing.py) · [Tests](TEST_REPORT.md)|Catálogo dinâmico, evidência pública e SQLite. Escopo econômico explícito validado com modelos e tarifas simulados. / Dynamic catalog, public benchmarks and SQLite evidence. Explicit economic scope checked against mock models and rates.|
+|Qualidade de código e design / Code and design quality|[Comparação / Comparison](QUALITY.md) · [Métricas / Metrics](evidence/validation-20261215/results.md)|35/56 tarefas aprovadas. Seis páginas e 18 capturas em três larguras. Contraste inconclusivo em elementos com fundos complexos e amostra de um brief por tarefa. / 35/56 task passes, six pages and 18 screenshots across three widths. Some contrast cases remain inconclusive, and each task has one brief.|
+|Regressão / Regression|[Test report](TEST_REPORT.md)|Suíte com mocks e regressão isolada em Windows. / Mock suite and isolated Windows regression.|
+|Duração e recursos / Endurance and resources|[Snapshot](evidence/current-soak-recheck.md) · [Handles por hora / Handles per hour](evidence/validation-20261215/supervisor-trend.md)|30 min, 2 h e 8 h completos. Série de 24 h em andamento com crescimento de handles no supervisor. Coleta liberou handles em uma cópia instrumentada. / Three runs complete. Supervisor handles are trending upward in the 24-hour run. Collection released handles in an instrumented copy.|
+
+## Evidências atuais / Current evidence
+
+[Operações reais e estabilidade / Live operations and endurance](TEST_REPORT.md) · [Comparação / Comparison](QUALITY.md#pilot). A matriz abaixo incorpora o piloto. Seções anteriores de homologação são históricas. / The updated matrix supersedes older integration claims. An isolated Continue panel was subsequently exercised through the local API. The main profile stayed unchanged.
+
 
 ## Atualização de homologação / Integration update · 2026-12-14
 
@@ -10,7 +26,7 @@ Prevalece sobre a linha de base abaixo. This update supersedes the historical ba
 |Perfis virtuais / Virtual routing|storage.VIRTUAL, server.models, server.chat|test_virtual, GET /v1/models|IMPLEMENTADO E VALIDADO|Modelo premium requer aprovação / explicit approval required|
 |Continue 2.0.0|integration.yaml_config|test_schema, test_yaml, cópia verificada e aplicação autorizada / verified backup and authorized merge|IMPLEMENTADO PARCIALMENTE|Editor pode manter seleção anterior / editor may retain previous selection|
 |Modelos e classificação / Catalog and routing|model_audit.report, routing.classify, Router.choose|[11 simulations](MODEL_AUDIT.md)|IMPLEMENTADO E VALIDADO|Sem comprovação de qualidade por linguagem / language-specific quality unknown|
-|Qualidade / Quality|quality_check.inspect|[Playwright fixture](QUALITY.md)|IMPLEMENTADO PARCIALMENTE|Sem saídas reais para comparar / no actual model comparison|
+|Qualidade / Quality|quality_check.inspect|[Playwright](QUALITY.md#pilot)|IMPLEMENTADO PARCIALMENTE|Três páginas renderizadas, falta replicação / three pages rendered, replication pending|
 |Handles e duração / Handles and endurance|stability.run, soak_report.summarize|[Snapshot](ENDURANCE.md)|IMPLEMENTADO PARCIALMENTE|Aguardar quatro durações / await four durations|
 |Dependências / Dependencies|requirements-dev.txt|pip check, [pip-audit](audit-deps.json), 55 pacotes / packages|IMPLEMENTADO E VALIDADO|Repetir após upgrades / recheck upgrades|
 
@@ -52,18 +68,18 @@ Estados aplicados por escopo. IMPLEMENTADO E VALIDADO = implemented and validate
 | 9. Custos, ferramentas, provedores / pricing and constraints | routing.py, server.py | estimate, choose, chat | routing, stream_tools_corrupt | IMPLEMENTADO PARCIALMENTE | U, custo e bloqueio de fallback remoto / price and provider flags | Cache, áudio, imagem, reasoning e contexto são aproximações. Streaming pode ser desconhecido / estimates and unknown capability |
 | 9. Fallback e autorização / fallback and authorization | routing.py | Router.choose | routing, errors_no_replay | IMPLEMENTADO E VALIDADO | U, bloqueio premium e novo ID / premium and unknown ID rejected | Usuário classifica modelos pagos / paid models classified manually |
 | 10. Oito perfis, linguagens e tarefas / eight profiles | storage.py, routing.py | Settings, classify, choose | routing, ui | IMPLEMENTADO PARCIALMENTE | U, PHP, Python, design e segurança / sample tasks | Heurística lexical. Linguagem detectada não atribui nota específica / no per-language score |
-| 10. Notas técnicas e visuais / technical and visual ratings | router.pyw, routing.py | approve, choose | routing | IMPLEMENTADO PARCIALMENTE | U, notas sintéticas e sinal WebDev / synthetic ratings and WebDev hint | Avaliação humana de saídas reais / actual human review |
-| 10. Benchmark próprio em modelos reais / live comparative benchmark | — | — | — | NÃO IMPLEMENTADO | Sem inferências / no inference | Requer avaliação controlada autorizada / authorized evaluation needed |
-| 11. Contabilidade por modelo / usage | server.py, router.pyw | record, finish, credits | stream_tools_corrupt, run | IMPLEMENTADO PARCIALMENTE | U, W, SQLite temporário / temporary SQLite | Reconciliação real, respostas interrompidas, limites opcionais sem UI / reconciliation and interrupted requests |
+| 10. Ranking adaptativo / adaptive ranking | routing.py, router.pyw | metrics, choose, history | test_adaptive, test_ui | IMPLEMENTADO PARCIALMENTE | [UI](evidence/series/ui-1.png) | Amostra pequena / small samples |
+| 10. Benchmark / comparison | trials.py, series_report.py | run, reconcile | [144 tentativas / attempts](QUALITY.md) | IMPLEMENTADO E VALIDADO | US$ 0,1744861043 informados / reported | Seis erros sem uso informado / six errors missing usage |
+| 11. Contabilidade / accounting | server.py, series_report.py | record, reconcile | [Ledger](evidence/series/usage.json) | IMPLEMENTADO PARCIALMENTE | 138 cobranças diretas e 12 chamadas gratuitas pelo painel / 138 metered direct responses and 12 free panel results | Custo de cancelamento desconhecido / cancellation cost unknown |
 | 11. Sem orçamento obrigatório ou POST ocioso / no required cap or idle inference | server.py | monitor, check, update | reconnect_prices | IMPLEMENTADO E VALIDADO | U, zero POST no teste de metadados / zero metadata POSTs | Sem alteração financeira / financial settings untouched |
 | 12. Continue YAML, backup, credencial / YAML integration | integration.py | yaml_config | schema, yaml | IMPLEMENTADO E VALIDADO | U, schema 2.0.0, merge temporário / temporary merge | Sem alteração no arquivo real / live config unchanged |
 | 12. Chat, SSE, tools, IDs / API contract | server.py | read_body, chat, stream | stream_tools_corrupt, run | IMPLEMENTADO PARCIALMENTE | U, W, dados incrementais simulados / mock deltas | Tool loop completo, function_call legado e cancelamento remoto / full loop and remote cancellation |
-| 12. Chat, Agent, Edit, Apply reais / live editor | integration.py | yaml_config | schema | IMPLEMENTADO SEM VALIDAÇÃO | Apenas schema / schema only | Seleção e operação no VS Code / actual editor session |
-| 12. Autocomplete opcional / optional autocomplete | server.py | completion, chat | autocomplete | IMPLEMENTADO PARCIALMENTE | U, /completions com prompt e sufixo / prompt and suffix | Sem FIM nativo, validar Continue real / native FIM absent |
+| 12. Chat, Agent, Edit, Apply | server.py | chat, completion | [VS Code](TEST_REPORT.md) | IMPLEMENTADO E VALIDADO | Perfil isolado, SSE, cancelamento e continuidade / isolated live panel | Tarifas e disponibilidade variam / availability varies |
+| 12. Autocomplete | server.py | StopFilter | [Tab](evidence/series/autocomplete.png), test_local_stop | IMPLEMENTADO E VALIDADO | Perfil temporário, sugestão aceita / temporary profile, suggestion accepted | Não habilitado no perfil principal / main profile unchanged |
 | 13. Afinidade e continuidade / session affinity | routing.py, server.py | choose, read_body | stream_tools_corrupt | IMPLEMENTADO PARCIALMENTE | U, mesmo ID e histórico / model and history retained | Hash pode coincidir entre conversas. Parâmetros fora da lista não são enviados / heuristic collisions and parameter allowlist |
 | 14. Encerramento sob carga / shutdown | resident.py, server.py | stop, lifespan, finish | run | IMPLEMENTADO PARCIALMENTE | W, SSE ativo, porta liberada, 12 POST anteriores / active SSE and prior load | Simultaneidade exata com commit SQLite, falha de rede e gravação pendente / database commit and network races |
 | 15. CPU, RAM, handles, conexões / resource measurement | stability.py | run | run | IMPLEMENTADO E VALIDADO | M, CSVs curtos / short CSVs | Crescimento de handles / handle trend |
-| 15. 30 min, 2 h, 8 h, 24 h / endurance | stability.py | run | --minutes | IMPLEMENTADO SEM VALIDAÇÃO | M, comandos reproduzíveis / runnable commands | Quatro durações pendentes / all four pending |
+| 15. 30 min, 2 h, 8 h, 24 h | stability.py | run | [CSV summary](evidence/current-soak-live.md) | IMPLEMENTADO PARCIALMENTE | 30 min completos na base anterior / prior baseline complete at 30 min | Quatro repetições em andamento / four rechecks running |
 | 16. Regressões / regressions | test_router.py, stability.py | Tests, run | suíte / suite | IMPLEMENTADO PARCIALMENTE | U, W | Matriz de falhas combinadas / combined failures |
 | 17. Credenciais, permissões e loopback / security | storage.py, server.py, resident.py | token, restrict, auth, run | yaml, health_auth, run | IMPLEMENTADO PARCIALMENTE | U, W, D, DPAPI e ACL / DPAPI and ACL | Processos do mesmo usuário, clipboard, logs e ACL herdada no SQLite / same-user access and inherited database ACL |
 | 17. Dependências / packages | requirements*.txt | pip check, pip-audit | verificação local / local check | IMPLEMENTADO E VALIDADO | D, 53 pacotes / packages | Repetir após upgrades / recheck upgrades |

@@ -8,7 +8,7 @@ import socket
 import sqlite3
 import time
 import uuid
-from collections import deque
+from collections import defaultdict, deque
 
 import httpx
 import uvicorn
@@ -16,7 +16,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from routing import Router, catalog, BAD
+from routing import Router, catalog, catalog_prices, within_rates, BAD
 from storage import DATA, Store, token, VIRTUAL, upstream_key
 
 BASE = "https://openrouter.ai/api/v1/"
@@ -36,10 +36,48 @@ def failure(exc):
     return "internet"
 
 
-def record(model, estimate, actual):
+def record(model, estimate, actual, stats):
     with contextlib.closing(sqlite3.connect(DATA / "usage.db", timeout=2)) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS usage (at INTEGER, model TEXT, estimated REAL, confirmed REAL)")
-        db.execute("INSERT INTO usage VALUES (unixepoch(),?,?,?)", (model, estimate, actual))
+        db.execute("""CREATE TABLE IF NOT EXISTS response_stats
+            (usage_id INTEGER PRIMARY KEY, profile TEXT, task TEXT, language TEXT, served TEXT,
+             input_tokens INTEGER, output_tokens INTEGER, elapsed_ms INTEGER, finish TEXT)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS decisions_v1
+            (usage_id INTEGER PRIMARY KEY, category TEXT, complexity TEXT, reason TEXT)""")
+        row = db.execute("INSERT INTO usage VALUES (unixepoch(),?,?,?)", (model, estimate, actual))
+        db.execute("INSERT INTO decisions_v1 VALUES (?,?,?,?)",
+                   (row.lastrowid, stats.get("category"), stats.get("level"), stats.get("reason")))
+        db.execute("INSERT INTO response_stats VALUES (?,?,?,?,?,?,?,?,?)",
+                   (row.lastrowid, stats["profile"], stats["task"], stats["language"], stats.get("served"),
+                    stats.get("prompt_tokens"), stats.get("completion_tokens"),
+                    int((time.monotonic()-stats["start"])*1000), stats.get("finish")))
+
+
+def recent_operations():
+    path = DATA / "usage.db"
+    result = defaultdict(list)
+    if not path.is_file():
+        return result
+    try:
+        with contextlib.closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=2)) as db:
+            rows = db.execute("""
+                WITH recent AS (
+                    SELECT rowid, model, confirmed FROM usage ORDER BY rowid DESC LIMIT 4096
+                )
+                SELECT model, task, language, finish, elapsed_ms, confirmed
+                FROM recent JOIN response_stats ON recent.rowid = usage_id
+            """)
+            for model, task, language, finish, elapsed, charged in rows:
+                delivered = finish in ("stop", "tool_calls", "function_call")
+                failed = finish in ("length", "error", "transport", "HTTP 404", "HTTP 429",
+                                    "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504")
+                if (delivered or failed) and isinstance(elapsed, (int, float)) and elapsed >= 0:
+                    observation = (delivered, elapsed / 1000, charged)
+                    result[model, task, language].append(observation)
+                    result[model, None, None].append(observation)
+    except sqlite3.Error:
+        return {}
+    return result
 
 
 class Runtime:
@@ -63,6 +101,7 @@ class Runtime:
         self.last_check = 0
         self.recheck = asyncio.Event()
         self.last_catalog = 0
+        self.scoped_endpoints = {}
         for store in (self.settings, self.models):
             if store.event:
                 self.notify("config", store.event)
@@ -114,10 +153,37 @@ class Runtime:
             changed = any(old[k]["pricing"] != rows[k]["pricing"] for k in old.keys() & rows.keys())
             if old != rows:
                 await asyncio.to_thread(self.models.save, rows)
-            self.notify("prices", "Preços alterados" if changed else "Atualização de preços concluída")
+                self.scoped_endpoints.clear()
+            added, removed = len(rows.keys() - old.keys()), len(old.keys() - rows.keys())
+            message = "Preços alterados" if changed else "Atualização de preços concluída"
+            if added or removed:
+                message += f" · {added} novos · {removed} removidos"
+            self.notify("prices", message)
             self.last_catalog = time.monotonic()
         finally:
             self.busy = False
+
+    async def economic_providers(self, model, price, configured):
+        if any(part in (".", "..") for part in model.split("/")):
+            return []
+        now = time.monotonic()
+        expires, endpoints = self.scoped_endpoints.get(model, (0, []))
+        if now >= expires:
+            reply = await self.client.get(f"models/{model}/endpoints", timeout=10)
+            reply.raise_for_status()
+            endpoints = []
+            for endpoint in reply.json()["data"]["endpoints"]:
+                try:
+                    tag = endpoint["tag"]
+                    if isinstance(tag, str) and tag:
+                        endpoints.append((tag, catalog_prices(endpoint["pricing"])))
+                except (AttributeError, KeyError, TypeError, ValueError):
+                    continue
+            if len(self.scoped_endpoints) >= 256:
+                self.scoped_endpoints.pop(next(iter(self.scoped_endpoints)))
+            self.scoped_endpoints[model] = (now + 60, endpoints)
+        return [tag for tag, rates in endpoints if within_rates(rates, price)
+                and (not configured or any(tag == value or tag.startswith(value + "/") for value in configured))]
 
     async def check(self):
         if not self.key:
@@ -169,10 +235,14 @@ class Runtime:
                 pass
 
     async def watch(self):
+        next_history = 0
         while True:
             await asyncio.sleep(1)
             if await asyncio.to_thread(self.settings.refresh):
                 self.notify("config", self.settings.event or "Configurações aplicadas")
+            if time.monotonic() >= next_history:
+                self.router.operations = await asyncio.to_thread(recent_operations)
+                next_history = time.monotonic() + 60
 
 
 @contextlib.asynccontextmanager
@@ -287,35 +357,128 @@ def cost(data):
     return value if type(value) in (int, float) and value >= 0 else None
 
 
-async def finish(response, model, estimate, actual):
-    await response.aclose()
+def serial_tools(data):
+    # A client that explicitly disables parallel calls can receive only index zero.
+    changed = False
+    for choice in data.get("choices") or []:
+        message = choice.get("delta") or choice.get("message") or {}
+        calls = message.get("tool_calls")
+        if calls:
+            retained = [call for i, call in enumerate(calls) if call.get("index", i) == 0]
+            if len(retained) != len(calls):
+                message["tool_calls"] = retained
+                changed = True
+    return changed
+
+
+def observe(stats, data):
+    if not isinstance(data, dict):
+        return
+    name = data.get("model")
+    if isinstance(name, str) and name in stats["catalog"]:
+        stats["served"] = name
+    usage = data.get("usage")
+    if isinstance(usage, dict):
+        for field in ("prompt_tokens", "completion_tokens"):
+            n = usage.get(field)
+            if type(n) is int and 0 <= n <= 10**9:
+                stats[field] = n
+    choices = data.get("choices")
+    if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+        choice = choices[0]
+        message = choice.get("delta") or choice.get("message")
+        if isinstance(message, dict) and (message.get("content") or message.get("tool_calls") or message.get("function_call")):
+            stats["delivered_payload"] = True
+        reason = choice.get("finish_reason")
+        if reason in ("stop", "length", "tool_calls", "error", "content_filter", "function_call"):
+            stats["finish"] = reason
+
+
+async def save_result(model, estimate, actual, stats):
+    if stats.get("recorded"):
+        return
+    stats["recorded"] = True
     try:
-        await asyncio.to_thread(record, model, estimate, actual)
+        await asyncio.to_thread(record, model, estimate, actual, stats)
     except sqlite3.Error:
         logging.warning("usage unavailable")
 
 
-def completion(data):
+async def finish(response, model, estimate, actual, stats):
+    try:
+        await response.aclose()
+    finally:
+        await save_result(model, estimate, actual, stats)
+
+
+class StopFilter:
+    """Hold only ambiguous suffixes. Keep reading usage after a local match."""
+    def __init__(self, stops):
+        if isinstance(stops, str):
+            stops = [stops]
+        if (not isinstance(stops, list) or len(stops) > 64
+                or any(not isinstance(t, str) or not 0 < len(t) <= 256 for t in stops)):
+            raise ValueError("stop")
+        self.stops = stops
+        self.pending = ""
+        self.stopped = False
+        self.prefixes = {t[:i] for t in stops for i in range(1, len(t))}
+        self.limit = max(map(len, self.prefixes), default=0)
+
+    def take(self, text, final=False):
+        if self.stopped:
+            return ""
+        text = self.pending + text
+        self.pending = ""
+        first = min((pos for token in self.stops if (pos := text.find(token)) >= 0), default=-1)
+        if first >= 0:
+            self.stopped = True
+            return text[:first]
+        if not final:
+            for n in range(min(self.limit, len(text)), 0, -1):
+                if text[-n:] in self.prefixes:
+                    self.pending = text[-n:]
+                    return text[:-n]
+        return text
+
+
+def completion(data, stops=None, final=False):
     data["object"] = "text_completion"
     for choice in data.get("choices", []):
         message = choice.pop("delta", None) or choice.pop("message", None) or {}
         choice["text"] = message.get("content") or ""
+        if stops:
+            choice["text"] = stops.take(choice["text"], final or bool(choice.get("finish_reason")))
+            if stops.stopped and choice.get("finish_reason"):
+                choice["finish_reason"] = "stop"
     return data
 
 
-async def stream(response, rt, model, estimate, legacy=False):
+async def stream(response, rt, model, estimate, stats, legacy=False):
     actual = None
+    completed = failed = False
     try:
+        stops = stats.get("local_stop")
         async for line in response.aiter_lines():
+            if line.strip() == "data: [DONE]":
+                completed = True
+            if stops and stops.pending and line.strip() == "data: [DONE]":
+                tail = dict(object="text_completion", choices=[dict(
+                    index=0, text=stops.take("", True), finish_reason=None)])
+                yield ("data: " + json.dumps(tail) + "\n\n").encode()
             if line.startswith("data:"):
                 try:
                     data = json.loads(line[5:])
                     if isinstance(data, dict):
+                        if stats.get("serial") and serial_tools(data):
+                            line = "data: " + json.dumps(data)
+                        observe(stats, data)
                         if data.get("error"):
+                            failed = True
                             rt.state("provider")
                             rt.available = False
                         if legacy:
-                            line = "data: " + json.dumps(completion(data))
+                            line = "data: " + json.dumps(completion(data, stops))
                         amount = cost(data)
                         if amount is not None:
                             actual = amount
@@ -323,10 +486,15 @@ async def stream(response, rt, model, estimate, legacy=False):
                     pass
             yield (line + "\n").encode()
     except httpx.HTTPError as exc:
+        failed = True
         rt.state(failure(exc))
         yield b'data: {"error":{"message":"upstream disconnected"}}\n\n'
     finally:
-        await asyncio.shield(finish(response, model, estimate, actual))
+        if failed:
+            stats["finish"] = "error"
+        elif not completed or stats.get("finish") in ("stop", "tool_calls", "function_call") and not stats.get("delivered_payload"):
+            stats["finish"] = "unknown"
+        await asyncio.shield(finish(response, model, estimate, actual, stats))
 
 
 @app.post("/v1/completions")
@@ -344,12 +512,52 @@ async def chat(request: Request):
     try:
         body = await read_body(request)
         requested = body.pop("model", "economic-router")
-        if not legacy and requested in VIRTUAL:
+        if requested in VIRTUAL:
             cfg = dict(cfg, active=VIRTUAL[requested])
-        model, estimate, _, _ = rt.router.choose(body, cfg, rt.models.value, request.headers.get("x-session-id", ""))
+        if legacy:
+            # Continue also uses text completions for Apply. Honor the profile
+            # without enabling paid autocomplete, even for explicit paid IDs.
+            cfg = dict(cfg, approved=[], premium=[], economic_rates={})
+        # Record only bounded protocol facts, never input values or user-defined identifiers.
+        logging.info("route legacy=%s profile=%s params=%s", legacy, requested if requested in VIRTUAL else "legacy",
+                     ",".join(sorted(body)))
+        parallel = body.get("parallel_tool_calls")
+        if parallel is not None and type(parallel) is not bool:
+            return error(400, "parallel_tool_calls")
+        if parallel is not None:
+            body.pop("parallel_tool_calls")
+        decision = {}
+        model, estimate, task, language = rt.router.choose(body, cfg, rt.models.value, request.headers.get("x-session-id", ""), decision)
+        stats = dict(**decision, profile=cfg["active"], task=task, language=language,
+                     catalog=rt.models.value, start=time.monotonic())
+        logging.info("selection task=%s id=%s", task, model)
+        if parallel is not None and "parallel_tool_calls" in rt.models.value[model]["params"]:
+            body["parallel_tool_calls"] = parallel
+        elif parallel is False and body.get("tools"):
+            stats["serial"] = True
+        if legacy and "stop" in body and "stop" not in rt.models.value[model]["params"]:
+            stops = body.pop("stop")
+            if stops is not None:
+                stats["local_stop"] = StopFilter(stops)
         body["model"] = model
         body["provider"] = {"allow_fallbacks": False, "require_parameters": True}
-        if cfg["providers"]:
+        if not any(rt.models.value[model]["pricing"].values()):
+            body["provider"]["max_price"] = {"prompt": 0, "completion": 0, "request": 0, "image": 0, "audio": 0}
+        if decision["scoped"]:
+            price = stats["catalog"][model]["pricing"]
+            try:
+                providers = await rt.economic_providers(model, price, cfg["providers"])
+            except (httpx.HTTPError, AttributeError, KeyError, TypeError, ValueError):
+                providers = []
+            if not providers:
+                rt.router.failed[model] = time.monotonic() + 60
+                return error(503, "no compatible economic provider")
+            body["provider"]["only"] = providers
+            body["provider"]["max_price"] = {
+                "prompt": price["prompt"] * 1_000_000, "completion": price["completion"] * 1_000_000,
+                **{k: price.get(k, 0) for k in ("request", "image", "audio")},
+            }
+        elif cfg["providers"]:
             body["provider"]["only"] = cfg["providers"]
         req = rt.client.build_request("POST", "chat/completions", json=body, headers=rt.auth)
     except (TypeError, ValueError, RecursionError):
@@ -365,6 +573,8 @@ async def chat(request: Request):
             while not pending.done():
                 await asyncio.wait([pending], timeout=.25)
                 if not pending.done() and await request.is_disconnected():
+                    stats["finish"] = "cancelled"
+                    await save_result(model, estimate, None, stats)
                     return Response(status_code=499)
             response = pending.result()
         finally:
@@ -376,27 +586,42 @@ async def chat(request: Request):
             code = response.status_code
             issue = CODES.get(code, "internal" if code >= 500 else "request")
             rt.state(issue)
+            if code == 429:
+                rt.router.failed[model] = time.monotonic() + 60
             if issue in BAD:
                 rt.available = False
                 rt.router.failed[model] = time.monotonic() + 120
+            stats["finish"] = f"HTTP {code}"
+            await save_result(model, estimate, None, stats)
             return error(code, issue)
         rt.valid = rt.available = True
         rt.state(None)
         if body.get("stream"):
-            return StreamingResponse(stream(response, rt, model, estimate, legacy), media_type="text/event-stream")
+            return StreamingResponse(stream(response, rt, model, estimate, stats, legacy), media_type="text/event-stream")
         actual = None
         try:
             raw = await response.aread()
             with contextlib.suppress(ValueError, AttributeError):
+                data = response.json()
+                if stats.get("serial") and serial_tools(data):
+                    raw = json.dumps(data).encode()
+                observe(stats, data)
+                if isinstance(data, dict) and data.get("error"):
+                    stats["finish"] = "error"
+                elif stats.get("finish") in ("stop", "tool_calls", "function_call") and not stats.get("delivered_payload"):
+                    stats["finish"] = "unknown"
                 actual = cost(response.json())
                 if legacy:
-                    return JSONResponse(completion(response.json()))
+                    return JSONResponse(completion(data, stats.get("local_stop"), final=True))
             return Response(raw, media_type="application/json")
         finally:
-            await finish(response, model, estimate, actual)
+            await finish(response, model, estimate, actual, stats)
     except httpx.HTTPError as exc:
-        rt.state(failure(exc))
-        return error(502, rt.issue)
+        issue = failure(exc)
+        rt.state(issue)
+        stats["finish"] = "transport"
+        await save_result(model, estimate, None, stats)
+        return error(502, issue)
 
 
 def run():

@@ -1,0 +1,3631 @@
+{
+  "deepseek-python-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "python",
+    "correction": false,
+    "status": 200,
+    "seconds": 3.813,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 82,
+      "completion_tokens": 145,
+      "total_tokens": 227,
+      "cost": 6.475e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.475e-05,
+        "upstream_inference_prompt_cost": 8.2e-06,
+        "upstream_inference_completions_cost": 5.655e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 6.475e-05,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-rust-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "rust",
+    "correction": false,
+    "status": 200,
+    "seconds": 3.782,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 73,
+      "completion_tokens": 118,
+      "total_tokens": 191,
+      "cost": 5.332e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 5.332e-05,
+        "upstream_inference_prompt_cost": 7.3e-06,
+        "upstream_inference_completions_cost": 4.602e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 5.332e-05,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-php-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "php",
+    "correction": false,
+    "status": 200,
+    "seconds": 2.828,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 93,
+      "completion_tokens": 161,
+      "total_tokens": 254,
+      "cost": 7.209e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.209e-05,
+        "upstream_inference_prompt_cost": 9.3e-06,
+        "upstream_inference_completions_cost": 6.279e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 7.209e-05,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-ts-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "ts",
+    "correction": false,
+    "status": 200,
+    "seconds": 2.235,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 72,
+      "completion_tokens": 78,
+      "total_tokens": 150,
+      "cost": 3.762e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 3.762e-05,
+        "upstream_inference_prompt_cost": 7.2e-06,
+        "upstream_inference_completions_cost": 3.042e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 3.762e-05,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-landing-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "landing",
+    "correction": false,
+    "status": 200,
+    "seconds": 28.438,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 2383,
+      "total_tokens": 2517,
+      "cost": 0.00094277,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00094277,
+        "upstream_inference_prompt_cost": 1.34e-05,
+        "upstream_inference_completions_cost": 0.00092937
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00094277,
+    "accepted": false,
+    "reason": "contract",
+    "visual_grade": 0.9
+  },
+  "deepseek-landing-1": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "landing",
+    "correction": true,
+    "status": 200,
+    "endpoint": "relace/fp4",
+    "pricing": {
+      "prompt": "0.0000001",
+      "completion": "0.0000004",
+      "input_cache_read": "0.000000002",
+      "discount": 0
+    },
+    "seconds": 17.547,
+    "provider": "Relace",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "canonical": "deepseek/deepseek-v4.1-flash-20261214",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 202,
+      "completion_tokens": 4096,
+      "total_tokens": 4298,
+      "cost": 0.0016586,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0016586,
+        "upstream_inference_prompt_cost": 2.02e-05,
+        "upstream_inference_completions_cost": 0.0016384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4096,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0016586,
+    "accepted": false,
+    "reason": "length"
+  },
+  "deepseek-security-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "security",
+    "correction": false,
+    "status": 200,
+    "seconds": 10.36,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 84,
+      "completion_tokens": 540,
+      "total_tokens": 624,
+      "cost": 0.000219,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000219,
+        "upstream_inference_prompt_cost": 8.4e-06,
+        "upstream_inference_completions_cost": 0.0002106
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.000219,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-javascript-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "javascript",
+    "correction": false,
+    "status": 200,
+    "seconds": 2.094,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 89,
+      "completion_tokens": 133,
+      "total_tokens": 222,
+      "cost": 6.077e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.077e-05,
+        "upstream_inference_prompt_cost": 8.9e-06,
+        "upstream_inference_completions_cost": 5.187e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 6.077e-05,
+    "accepted": false,
+    "reason": "AssertionError"
+  },
+  "deepseek-javascript-1": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "javascript",
+    "correction": true,
+    "status": 200,
+    "endpoint": "relace/fp4",
+    "pricing": {
+      "prompt": "0.0000001",
+      "completion": "0.0000004",
+      "input_cache_read": "0.000000002",
+      "discount": 0
+    },
+    "seconds": 3.266,
+    "provider": "Relace",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "canonical": "deepseek/deepseek-v4.1-flash-20261214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 671,
+      "total_tokens": 824,
+      "cost": 0.0002837,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0002837,
+        "upstream_inference_prompt_cost": 1.53e-05,
+        "upstream_inference_completions_cost": 0.0002684
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 651,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0002837,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "deepseek-festival-0": {
+    "alias": "deepseek",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "festival",
+    "correction": false,
+    "status": 200,
+    "seconds": 27.938,
+    "provider": "Tenstorrent",
+    "returned": "deepseek/deepseek-v4.1-flash-1214",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 2146,
+      "total_tokens": 2272,
+      "cost": 0.00084954,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00084954,
+        "upstream_inference_prompt_cost": 1.26e-05,
+        "upstream_inference_completions_cost": 0.00083694
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00084954,
+    "accepted": true,
+    "reason": "pass",
+    "visual_grade": 0.85
+  },
+  "gemini-python-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "python",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-python-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "python",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 0.797,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 84,
+      "completion_tokens": 186,
+      "total_tokens": 270,
+      "cost": 0.0004902,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004902,
+        "upstream_inference_prompt_cost": 2.52e-05,
+        "upstream_inference_completions_cost": 0.000465
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0004902,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-rust-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "rust",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.063,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-rust-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "rust",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 0.609,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 69,
+      "completion_tokens": 78,
+      "total_tokens": 147,
+      "cost": 0.0002157,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0002157,
+        "upstream_inference_prompt_cost": 2.07e-05,
+        "upstream_inference_completions_cost": 0.000195
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0002157,
+    "accepted": false,
+    "reason": "Trap"
+  },
+  "gemini-rust-1": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "rust",
+    "correction": true,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 0.703,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 115,
+      "total_tokens": 229,
+      "cost": 0.0003217,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003217,
+        "upstream_inference_prompt_cost": 3.42e-05,
+        "upstream_inference_completions_cost": 0.0002875
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0003217,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-php-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "php",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-php-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "php",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 0.719,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 92,
+      "completion_tokens": 148,
+      "total_tokens": 240,
+      "cost": 0.0003976,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003976,
+        "upstream_inference_prompt_cost": 2.76e-05,
+        "upstream_inference_completions_cost": 0.00037
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0003976,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-ts-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "ts",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-ts-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "ts",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 0.719,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 69,
+      "completion_tokens": 141,
+      "total_tokens": 210,
+      "cost": 0.0003732,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003732,
+        "upstream_inference_prompt_cost": 2.07e-05,
+        "upstream_inference_completions_cost": 0.0003525
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0003732,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-landing-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "landing",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-landing-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "landing",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 5.75,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 131,
+      "completion_tokens": 2774,
+      "total_tokens": 2905,
+      "cost": 0.0069743,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0069743,
+        "upstream_inference_prompt_cost": 3.93e-05,
+        "upstream_inference_completions_cost": 0.006935
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0069743,
+    "accepted": true,
+    "reason": "pass",
+    "visual_grade": 0.75
+  },
+  "gemini-security-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "security",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.094,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-security-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "security",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 0.969,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 84,
+      "completion_tokens": 194,
+      "total_tokens": 278,
+      "cost": 0.0005102,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005102,
+        "upstream_inference_prompt_cost": 2.52e-05,
+        "upstream_inference_completions_cost": 0.000485
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0005102,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-javascript-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "javascript",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-javascript-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "javascript",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 0.813,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 89,
+      "completion_tokens": 181,
+      "total_tokens": 270,
+      "cost": 0.0004792,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004792,
+        "upstream_inference_prompt_cost": 2.67e-05,
+        "upstream_inference_completions_cost": 0.0004525
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0004792,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "gemini-festival-0": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "festival",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "gemini-festival-r": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "festival",
+    "correction": false,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 5.891,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 124,
+      "completion_tokens": 2653,
+      "total_tokens": 2777,
+      "cost": 0.0066697,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0066697,
+        "upstream_inference_prompt_cost": 3.72e-05,
+        "upstream_inference_completions_cost": 0.0066325
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0066697,
+    "accepted": false,
+    "reason": "contract",
+    "visual_grade": 0.7
+  },
+  "gemini-festival-1": {
+    "alias": "gemini",
+    "model": "google/gemini-3.5-flash-lite",
+    "task": "festival",
+    "correction": true,
+    "status": 200,
+    "endpoint": "google-ai-studio",
+    "pricing": {
+      "prompt": "0.0000003",
+      "completion": "0.0000025",
+      "image": "0.0000003",
+      "audio": "0.0000003",
+      "input_audio_cache": "0.00000003",
+      "web_search": "0.014",
+      "internal_reasoning": "0.0000025",
+      "input_cache_read": "0.00000003",
+      "input_cache_write": "0.0000000833333333333333",
+      "discount": 0
+    },
+    "seconds": 4.89,
+    "provider": "Google AI Studio",
+    "returned": "google/gemini-3.5-flash-lite",
+    "canonical": "google/gemini-3.5-flash-lite-20260721",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 2102,
+      "total_tokens": 2280,
+      "cost": 0.0053084,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0053084,
+        "upstream_inference_prompt_cost": 5.34e-05,
+        "upstream_inference_completions_cost": 0.005255
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0053084,
+    "accepted": false,
+    "reason": "contract",
+    "visual_grade": 0.75
+  },
+  "kimi-python-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "python",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-python-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "python",
+    "correction": false,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 32.953,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 88,
+      "completion_tokens": 1753,
+      "total_tokens": 1841,
+      "cost": 0.00619094,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00619094,
+        "upstream_inference_prompt_cost": 5.544e-05,
+        "upstream_inference_completions_cost": 0.0061355
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1621,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00619094,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-rust-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "rust",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.094,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-rust-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "rust",
+    "correction": false,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 6.375,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 76,
+      "completion_tokens": 468,
+      "total_tokens": 544,
+      "cost": 0.00168588,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00168588,
+        "upstream_inference_prompt_cost": 4.788e-05,
+        "upstream_inference_completions_cost": 0.001638
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 422,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00168588,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-php-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "php",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.062,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-php-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "php",
+    "correction": false,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 23.937,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 98,
+      "completion_tokens": 1546,
+      "total_tokens": 1644,
+      "cost": 0.00547274,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00547274,
+        "upstream_inference_prompt_cost": 6.174e-05,
+        "upstream_inference_completions_cost": 0.005411
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1389,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00547274,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-ts-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "ts",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.016,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-ts-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "ts",
+    "correction": false,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 14.219,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 75,
+      "completion_tokens": 584,
+      "total_tokens": 659,
+      "cost": 0.00209125,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00209125,
+        "upstream_inference_prompt_cost": 4.725e-05,
+        "upstream_inference_completions_cost": 0.002044
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 493,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00209125,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-landing-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "landing",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-landing-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "landing",
+    "correction": false,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 79.188,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 4096,
+      "total_tokens": 4234,
+      "cost": 0.01442294,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.01442294,
+        "upstream_inference_prompt_cost": 8.694e-05,
+        "upstream_inference_completions_cost": 0.014336
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4096,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.01442294,
+    "accepted": false,
+    "reason": "length"
+  },
+  "kimi-security-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "security",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-security-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "security",
+    "correction": false,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 21.344,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 1050,
+      "total_tokens": 1140,
+      "cost": 0.0037317,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0037317,
+        "upstream_inference_prompt_cost": 5.67e-05,
+        "upstream_inference_completions_cost": 0.003675
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 739,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.0037317,
+    "accepted": false,
+    "reason": "raw_query_logging"
+  },
+  "kimi-security-1": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "security",
+    "correction": true,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 51.39,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 146,
+      "completion_tokens": 1973,
+      "total_tokens": 2119,
+      "cost": 0.00699748,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00699748,
+        "upstream_inference_prompt_cost": 9.198e-05,
+        "upstream_inference_completions_cost": 0.0069055
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1546,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00699748,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-javascript-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "javascript",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-javascript-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "javascript",
+    "correction": false,
+    "status": 200,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 19.25,
+    "provider": "Inceptron",
+    "returned": "moonshotai/kimi-k2.7-code",
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 94,
+      "completion_tokens": 908,
+      "total_tokens": 1002,
+      "cost": 0.00323722,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00323722,
+        "upstream_inference_prompt_cost": 5.922e-05,
+        "upstream_inference_completions_cost": 0.003178
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 841,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00323722,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "kimi-festival-0": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "festival",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.063,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "kimi-festival-r": {
+    "alias": "kimi",
+    "model": "moonshotai/kimi-k2.7-code",
+    "task": "festival",
+    "correction": false,
+    "status": 429,
+    "endpoint": "inceptron/int4",
+    "pricing": {
+      "prompt": "0.00000063",
+      "completion": "0.0000035",
+      "input_cache_read": "0.00000015",
+      "discount": 0
+    },
+    "seconds": 5.343,
+    "provider": null,
+    "returned": null,
+    "canonical": "moonshotai/kimi-k2.7-code-20260612",
+    "finish": null,
+    "error_code": 429,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "429"
+  },
+  "glm-python-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "python",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-python-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "python",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 12.25,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 88,
+      "completion_tokens": 2048,
+      "total_tokens": 2136,
+      "cost": 0.000380528,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000380528,
+        "upstream_inference_prompt_cost": 3.696e-06,
+        "upstream_inference_completions_cost": 0.000376832
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1994,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.000380528,
+    "accepted": false,
+    "reason": "length"
+  },
+  "glm-rust-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "rust",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.093,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-rust-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "rust",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 7.015,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 77,
+      "completion_tokens": 415,
+      "total_tokens": 492,
+      "cost": 7.9594e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.9594e-05,
+        "upstream_inference_prompt_cost": 3.234e-06,
+        "upstream_inference_completions_cost": 7.636e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 364,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 7.9594e-05,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "glm-php-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "php",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.032,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-php-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "php",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 13.406,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 96,
+      "completion_tokens": 2048,
+      "total_tokens": 2144,
+      "cost": 0.000380864,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000380864,
+        "upstream_inference_prompt_cost": 4.032e-06,
+        "upstream_inference_completions_cost": 0.000376832
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2048,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.000380864,
+    "accepted": false,
+    "reason": "length"
+  },
+  "glm-ts-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "ts",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.062,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-ts-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "ts",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 15.547,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 74,
+      "completion_tokens": 2048,
+      "total_tokens": 2122,
+      "cost": 0.00037994,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00037994,
+        "upstream_inference_prompt_cost": 3.108e-06,
+        "upstream_inference_completions_cost": 0.000376832
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2048,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00037994,
+    "accepted": false,
+    "reason": "length"
+  },
+  "glm-landing-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "landing",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-landing-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "landing",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 36.407,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 4096,
+      "total_tokens": 4234,
+      "cost": 0.00075946,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00075946,
+        "upstream_inference_prompt_cost": 5.796e-06,
+        "upstream_inference_completions_cost": 0.000753664
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4096,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00075946,
+    "accepted": false,
+    "reason": "length"
+  },
+  "glm-security-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "security",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.094,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-security-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "security",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 49.406,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 91,
+      "completion_tokens": 2048,
+      "total_tokens": 2139,
+      "cost": 0.000380654,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000380654,
+        "upstream_inference_prompt_cost": 3.822e-06,
+        "upstream_inference_completions_cost": 0.000376832
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1804,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.000380654,
+    "accepted": false,
+    "reason": "length"
+  },
+  "glm-javascript-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "javascript",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-javascript-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "javascript",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 36.219,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 94,
+      "completion_tokens": 2048,
+      "total_tokens": 2142,
+      "cost": 0.00038078,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00038078,
+        "upstream_inference_prompt_cost": 3.948e-06,
+        "upstream_inference_completions_cost": 0.000376832
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2048,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00038078,
+    "accepted": false,
+    "reason": "length"
+  },
+  "glm-festival-0": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "festival",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.063,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "glm-festival-r": {
+    "alias": "glm",
+    "model": "z-ai/glm-5.3-flash",
+    "task": "festival",
+    "correction": false,
+    "status": 200,
+    "endpoint": "wafer/us",
+    "pricing": {
+      "prompt": "0.000000042",
+      "completion": "0.000000184",
+      "input_cache_read": "0.000000041",
+      "discount": 0
+    },
+    "seconds": 24.984,
+    "provider": "Wafer",
+    "returned": "z-ai/glm-5.3-flash",
+    "canonical": "z-ai/glm-5.3-flash-20260826",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 131,
+      "completion_tokens": 3579,
+      "total_tokens": 3710,
+      "cost": 0.000664038,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000664038,
+        "upstream_inference_prompt_cost": 5.502e-06,
+        "upstream_inference_completions_cost": 0.000658536
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2186,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.000664038,
+    "accepted": true,
+    "reason": "pass",
+    "visual_grade": 0.85
+  },
+  "minimax-python-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "python",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-python-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "python",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 4.938,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 272,
+      "completion_tokens": 960,
+      "total_tokens": 1232,
+      "cost": 0.00029976,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00029976,
+        "upstream_inference_prompt_cost": 1.176e-05,
+        "upstream_inference_completions_cost": 0.000288
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 837,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00029976,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-rust-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "rust",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.032,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-rust-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "rust",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 1.938,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 262,
+      "completion_tokens": 282,
+      "total_tokens": 544,
+      "cost": 9.561e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 9.561e-05,
+        "upstream_inference_prompt_cost": 1.101e-05,
+        "upstream_inference_completions_cost": 8.46e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 235,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 9.561e-05,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-php-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "php",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.016,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-php-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "php",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 5.469,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 282,
+      "completion_tokens": 866,
+      "total_tokens": 1148,
+      "cost": 0.00027231,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00027231,
+        "upstream_inference_prompt_cost": 1.251e-05,
+        "upstream_inference_completions_cost": 0.0002598
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 703,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00027231,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-ts-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "ts",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-ts-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "ts",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 2.141,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 261,
+      "completion_tokens": 305,
+      "total_tokens": 566,
+      "cost": 0.000102435,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000102435,
+        "upstream_inference_prompt_cost": 1.0935e-05,
+        "upstream_inference_completions_cost": 9.15e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 220,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.000102435,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-landing-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "landing",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-landing-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "landing",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 24.844,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 320,
+      "completion_tokens": 4096,
+      "total_tokens": 4416,
+      "cost": 0.00124416,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00124416,
+        "upstream_inference_prompt_cost": 1.536e-05,
+        "upstream_inference_completions_cost": 0.0012288
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3576,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00124416,
+    "accepted": false,
+    "reason": "length"
+  },
+  "minimax-security-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "security",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-security-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "security",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 9.063,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 274,
+      "completion_tokens": 1192,
+      "total_tokens": 1466,
+      "cost": 0.00036951,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00036951,
+        "upstream_inference_prompt_cost": 1.191e-05,
+        "upstream_inference_completions_cost": 0.0003576
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 622,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00036951,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-javascript-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "javascript",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-javascript-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "javascript",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 2.969,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 279,
+      "completion_tokens": 309,
+      "total_tokens": 588,
+      "cost": 0.000104985,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000104985,
+        "upstream_inference_prompt_cost": 1.2285e-05,
+        "upstream_inference_completions_cost": 9.27e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 241,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.000104985,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "minimax-festival-0": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "festival",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.141,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "minimax-festival-r": {
+    "alias": "minimax",
+    "model": "minimax/minimax-m3.1-flash",
+    "task": "festival",
+    "correction": false,
+    "status": 200,
+    "endpoint": "minimax",
+    "pricing": {
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
+      "discount": 0,
+      "overrides": [
+        {
+          "utc_start": 1500,
+          "utc_end": 100,
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075"
+        },
+        {
+          "utc_start": 100,
+          "utc_end": 1500,
+          "prompt": "0.00000015",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015"
+        }
+      ]
+    },
+    "seconds": 24.0,
+    "provider": "Minimax",
+    "returned": "minimax/minimax-m3.1-flash",
+    "canonical": "minimax/minimax-m3.1-flash-20261019",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 312,
+      "completion_tokens": 4096,
+      "total_tokens": 4408,
+      "cost": 0.00124356,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00124356,
+        "upstream_inference_prompt_cost": 1.476e-05,
+        "upstream_inference_completions_cost": 0.0012288
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2508,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0.00124356,
+    "accepted": false,
+    "reason": "length"
+  },
+  "nemotron-python-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "python",
+    "correction": false,
+    "status": 200,
+    "seconds": 3.375,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 98,
+      "completion_tokens": 129,
+      "total_tokens": 227,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-rust-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "rust",
+    "correction": false,
+    "status": 200,
+    "seconds": 3.188,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 85,
+      "completion_tokens": 82,
+      "total_tokens": 167,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "Trap"
+  },
+  "nemotron-rust-1": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "rust",
+    "correction": true,
+    "status": 200,
+    "endpoint": "nvidia",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 17.297,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "canonical": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 549,
+      "total_tokens": 683,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 470,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-php-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "php",
+    "correction": false,
+    "status": 200,
+    "seconds": 3.219,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 111,
+      "completion_tokens": 229,
+      "total_tokens": 340,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-ts-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "ts",
+    "correction": false,
+    "status": 200,
+    "seconds": 2.407,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 83,
+      "completion_tokens": 73,
+      "total_tokens": 156,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-landing-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "landing",
+    "correction": false,
+    "status": 200,
+    "seconds": 121.062,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 4096,
+      "total_tokens": 4247,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "nemotron-security-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "security",
+    "correction": false,
+    "status": 200,
+    "seconds": 16.015,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 98,
+      "completion_tokens": 467,
+      "total_tokens": 565,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-javascript-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "javascript",
+    "correction": false,
+    "status": 200,
+    "seconds": 3.046,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 170,
+      "total_tokens": 273,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "nemotron-festival-0": {
+    "alias": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "task": "festival",
+    "correction": false,
+    "status": 200,
+    "seconds": 114.687,
+    "provider": "Nvidia",
+    "returned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 4096,
+      "total_tokens": 4239,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "flint-python-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "python",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-python-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "python",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 73.844,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 79,
+      "completion_tokens": 2048,
+      "total_tokens": 2127,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1837,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "flint-rust-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "rust",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.078,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-rust-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "rust",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 68.109,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 67,
+      "completion_tokens": 2048,
+      "total_tokens": 2115,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1879,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "flint-php-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "php",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.125,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-php-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "php",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 73.657,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 85,
+      "completion_tokens": 2048,
+      "total_tokens": 2133,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2165,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "flint-ts-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "ts",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-ts-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "ts",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 85.0,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 65,
+      "completion_tokens": 2048,
+      "total_tokens": 2113,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2089,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "flint-landing-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "landing",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.094,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-landing-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "landing",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 133.187,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 127,
+      "completion_tokens": 4096,
+      "total_tokens": 4223,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3780,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "flint-security-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "security",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.047,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-security-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "security",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 72.312,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 81,
+      "completion_tokens": 2048,
+      "total_tokens": 2129,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2462,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  },
+  "flint-javascript-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "javascript",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-javascript-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "javascript",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 39.016,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "stop",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 85,
+      "completion_tokens": 1142,
+      "total_tokens": 1227,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1192,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": true,
+    "reason": "pass"
+  },
+  "flint-festival-0": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "festival",
+    "correction": false,
+    "status": 400,
+    "seconds": 0.031,
+    "provider": null,
+    "returned": null,
+    "finish": null,
+    "error_code": 400,
+    "rejected": true,
+    "usage": {},
+    "cost": null,
+    "accepted": false,
+    "reason": "400"
+  },
+  "flint-festival-r": {
+    "alias": "flint",
+    "model": "recursive/flint-v1.1:free",
+    "task": "festival",
+    "correction": false,
+    "status": 200,
+    "endpoint": "recursive/bf16",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "seconds": 153.406,
+    "provider": "Recursive",
+    "returned": "recursive/flint-v1.1:free",
+    "canonical": "recursive/flint-v1.1-20261202",
+    "finish": "length",
+    "error_code": null,
+    "rejected": false,
+    "usage": {
+      "prompt_tokens": 119,
+      "completion_tokens": 4096,
+      "total_tokens": 4215,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3612,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost": 0,
+    "accepted": false,
+    "reason": "length"
+  }
+}

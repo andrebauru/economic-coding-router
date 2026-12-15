@@ -1,0 +1,53 @@
+[
+  {
+    "width": 360,
+    "load_ms": 387.11,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": false,
+      "tab": true,
+      "menu": true
+    }
+  },
+  {
+    "width": 768,
+    "load_ms": 154.3,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": false,
+      "tab": true,
+      "menu": true
+    }
+  },
+  {
+    "width": 1440,
+    "load_ms": 145.93,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": false,
+      "tab": true,
+      "menu": true
+    }
+  }
+]

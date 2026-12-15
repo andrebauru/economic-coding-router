@@ -63,6 +63,9 @@ def run(seconds, output, regression=False, port=8000):
         base = Path(tmp)
         for file in ["server.py", "resident.py", "storage.py", "routing.py", "router.pyw", "integration.py"]:
             shutil.copy(ROOT / file, base)
+        if (ROOT / "evidence/quality.json").exists():
+            (base / "evidence").mkdir()
+            shutil.copy(ROOT / "evidence/quality.json", base / "evidence")
         source = base / "server.py"
         code = source.read_text("utf8")
         marker = 'if __name__ == "__main__":'
@@ -222,5 +225,7 @@ if __name__ == "__main__":
     parser.add_argument("--minutes", type=float, choices=[.2, 30, 120, 480, 1440], default=.2)
     parser.add_argument("--regression", action="store_true")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--revision", action="store_true")
     args = parser.parse_args()
-    run(args.minutes * 60, ROOT / f"stability-{args.minutes:g}.csv", args.regression, args.port)
+    prefix = "stability-recheck" if args.revision else "stability"
+    run(args.minutes * 60, ROOT / f"{prefix}-{args.minutes:g}.csv", args.regression, args.port)

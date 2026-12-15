@@ -53,12 +53,19 @@ class Tests(unittest.TestCase):
                 raise httpx.ReadTimeout("timeout")
             if self.code != 200:
                 return httpx.Response(self.code, text="FAKE_SECRET")
+            if body.get("stream") and getattr(self, "chunks", None):
+                parts = [dict(choices=[dict(delta=dict(content=t))]) for t in self.chunks]
+                parts.append(dict(usage=dict(cost=0.0), choices=[]))
+                return httpx.Response(200, content=("".join("data: " + json.dumps(x) + "\n\n"
+                    for x in parts) + "data: [DONE]\n\n").encode())
             if body.get("stream"):
                 return httpx.Response(200, content=b'data: {"choices":[{"delta":{"tool_calls":[{"id":"call1"}]}}]}\n\ndata: [DONE]\n\n')
             return httpx.Response(200, json={"usage": {"cost": .001}})
         data = {"total_credits": 1, "total_usage": .1}
+        if request.url.path.endswith("/endpoints"):
+            return httpx.Response(200, json={"data": {"endpoints": getattr(self, "endpoints", [])}})
         if request.url.path.endswith("/models"):
-            data = [entry(A), entry(B), entry("test/new", self.price)]
+            data = getattr(self, "catalog_entries", [entry(A), entry(B), entry("test/new", self.price)])
         return httpx.Response(200, json={"data": data})
 
     def test_recovery(self):
@@ -101,7 +108,8 @@ class Tests(unittest.TestCase):
 
     def test_routing(self):
         cfg = Settings(approved=["test/a", "test/b"], premium=["test/p"], blocked=[A, B]).model_dump()
-        rows = catalog([entry("test/a", .00001), entry("test/b", .00002), entry("test/p"), entry("test/unknown")])
+        rows = catalog([entry("test/a", .00001), entry("test/b", .00002), entry("test/p"),
+                        entry("test/unknown", .000001)])
         rt = Router()
         self.assertEqual(rt.choose(BODY, cfg, rows)[0], "test/a")
         cfg["ratings"]["test/b"] = [0, 4]
@@ -146,6 +154,30 @@ class Tests(unittest.TestCase):
             res = client.post("/v1/chat/completions", json=dict(BODY, model="economic-coder"))
             self.assertTrue(res.is_success)
 
+    def test_local_stop(self):
+        Store("models").save(catalog([entry(A)]))
+        f = server.StopFilter(["END", "END!", "STOP"])
+        self.assertEqual(f.take("ok EN"), "ok ")
+        self.assertEqual(f.take("D! secret"), "")
+        self.assertEqual(f.take("late"), "")
+        g = server.StopFilter("STOP")
+        self.assertEqual(g.take("x ST"), "x ")
+        self.assertEqual(g.take("X", True), "STX")
+        self.assertRaises(ValueError, server.StopFilter, [""])
+        with TestClient(server.app, headers=self.headers) as client:
+            r = client.post("/v1/completions", json=dict(prompt="a", stop=["END"]))
+            self.assertEqual(r.status_code, 200)
+            self.assertNotIn("stop", self.calls[-1])
+            self.assertEqual(len(self.calls), 1)
+            for chunks, expected in [(["good E", "ND hidden"], "good "), (["good EN"], "good EN")]:
+                self.chunks = chunks
+                r = client.post("/v1/completions", json=dict(prompt="a", stop="END", stream=True))
+                rows = [json.loads(line[6:]) for line in r.text.splitlines() if line.startswith("data: {")]
+                self.assertEqual("".join(c["text"] for row in rows for c in row["choices"]), expected)
+                self.assertIn("[DONE]", r.text)
+                self.assertIn('"cost": 0.0', r.text)
+            self.assertEqual(len(self.calls), 3)
+
     def test_autocomplete(self):
         Store("models").save(catalog([entry(A), entry(B)]))
         with TestClient(server.app, headers=self.headers) as client:
@@ -168,6 +200,155 @@ class Tests(unittest.TestCase):
                 self.assertEqual(r.json()["error"]["message"], issue)
                 self.assertNotIn("FAKE_SECRET", r.text)
                 self.assertEqual(len(self.calls), n + 1)
+
+    def test_continue_agent_and_apply(self):
+        import sqlite3
+        model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+        Store("models").save(catalog([entry(model)]))
+        with TestClient(server.app, headers=self.headers) as client:
+            request = dict(BODY, model="auto-creative", tools=[{"type":"function", "function":{"name":"read"}}],
+                           parallel_tool_calls=False, stream=True)
+            response = client.post("/v1/chat/completions", json=request)
+            self.assertIn("call1", response.text)
+            self.assertNotIn("parallel_tool_calls", self.calls[-1])
+            self.assertEqual(self.calls[-1]["provider"]["max_price"],
+                             {"prompt": 0, "completion": 0, "request": 0, "image": 0, "audio": 0})
+            response = client.post("/v1/completions", json={"model":"auto-creative", "prompt":"Apply a diff"})
+            self.assertEqual(response.status_code, 200)
+            db = sqlite3.connect(self.path / "usage.db")
+            try:
+                self.assertEqual(db.execute("SELECT count(*) FROM decisions_v1 WHERE category='design' AND reason IS NOT NULL").fetchone()[0], 2)
+                results = db.execute("SELECT profile,task,confirmed FROM response_stats JOIN usage ON usage_id=usage.rowid ORDER BY usage_id").fetchall()
+            finally:
+                db.close()
+            self.assertEqual(results, [("AUTO CREATIVE","CREATIVE",None), ("AUTO CREATIVE","CREATIVE",.001)])
+            data = {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"a"},{"index":1,"id":"b"}]}}]}
+            self.assertTrue(server.serial_tools(data))
+            self.assertEqual(data["choices"][0]["delta"]["tool_calls"], [{"index":0,"id":"a"}])
+
+    def test_rate_cooldown(self):
+        Store("models").save(catalog([entry(A), entry(B)]))
+        with TestClient(server.app, headers=self.headers) as client:
+            self.code = 429
+            self.assertEqual(client.post("/v1/chat/completions", json=BODY).status_code, 429)
+            self.assertEqual(len(self.calls), 1)
+            self.code = 200
+            self.assertEqual(client.post("/v1/chat/completions", json=BODY).status_code, 200)
+            self.assertNotEqual(self.calls[0]["model"], self.calls[1]["model"])
+
+    def test_adaptive(self):
+        from routing import evaluation_key, metrics, evidence_rank
+        self.assertEqual(evaluation_key("CODING", "javascript", ""), "javascript")
+        self.assertEqual(evaluation_key("CODING", "laravel", ""), "laravel")
+        self.assertEqual(classify({"messages": [{"role": "user", "content": "security audit HTML"}]}, "AUTO FREE")[0], "SECURITY")
+        result = dict(accepted=True, attempts=1, usd=.001, seconds=1)
+        samples = {A: {"python": dict(result)}}
+        small = evidence_rank(samples, A, "python", .001)[0]
+        samples[A]["python"]["trials"] = [result] * 12
+        self.assertGreater(evidence_rank(samples, A, "python", .001)[0], small)
+        samples[A]["python"]["trials"] = [dict(result, accepted=False, available=False)] * 12
+        self.assertLess(evidence_rank(samples, A, "python", .001)[0], 0)
+        self.assertAlmostEqual(metrics(samples[A]["python"])["unit"], .013)
+        self.assertEqual(evidence_rank(samples, A, "rust", .001)[0], 0)
+        self.assertAlmostEqual(evidence_rank(samples, A, "python", .001)[1], .013)
+        entries = catalog([entry(A), entry(B)])
+        entries[A]["params"] = []
+        r = Router()
+        cfg = Settings().model_dump()
+        for text, key in [("Python", "simple"), ("refactor Rust", "coding"),
+                          ("arquitetura", "architecture"), ("complex Python", "complex"),
+                          ("landing PHP", "design"), ("security", "security"), ("proof", "reasoning")]:
+            details = {}
+            body = dict(messages=[dict(role="user", content=text)], tools=[{"type":"function"}])
+            self.assertEqual(r.choose(body, cfg, entries, decision=details)[0], B)
+            self.assertEqual(details["category"], key)
+            self.assertIn("tools", details["reason"])
+
+    def test_dynamic_catalog_and_economic_scope(self):
+        new_id = "future/new-release"
+        reference = "fixture/approved"
+        rates = {"prompt": .000002, "completion": .000004}
+        Store().save(Settings(approved=[reference], economic_rates={reference: rates}).model_dump())
+        new = entry(new_id)
+        new["benchmarks"] = {"artificial_analysis": {"coding_index": 85},
+                             "design_arena": [{"arena": "models", "category": "website", "elo": 1400}]}
+        retired = dict(entry("a/retired"), expiration_date="2020-01-01")
+        self.catalog_entries = [entry(A), new, retired, entry(reference, .000002)]
+        self.endpoints = [{"tag": "mock/small", "pricing": entry(new_id, .000001)["pricing"]},
+                          {"tag": "mock/high", "pricing": entry(new_id, .000003)["pricing"]}]
+        with TestClient(server.app, headers=self.headers) as client:
+            rt = server.app.state.rt
+            client.portal.call(rt.update)
+            self.assertEqual(rt.models.value[new_id]["benchmarks"], {"coding_index": 85, "website": 1400})
+            self.assertEqual(client.post("/v1/chat/completions", json=BODY,
+                                         headers={"x-session-id": "free"}).status_code, 200)
+            self.assertEqual(self.calls[-1]["model"], new_id)
+            self.catalog_entries[1] = dict(new, pricing=entry(new_id, .000001)["pricing"])
+            client.portal.call(rt.update)
+            self.assertEqual(client.post("/v1/chat/completions", json=BODY,
+                                         headers={"x-session-id": "scoped"}).status_code, 200)
+            self.assertEqual(self.calls[-1]["provider"]["only"], ["mock/small"])
+            self.assertEqual(self.calls[-1]["provider"]["max_price"]["completion"], 2)
+            self.endpoints = [self.endpoints[1]]
+            rt.scoped_endpoints.clear()
+            before = len(self.calls)
+            self.assertEqual(client.post("/v1/chat/completions", json=BODY,
+                                         headers={"x-session-id": "scoped"}).status_code, 503)
+            self.assertEqual(len(self.calls), before)
+            self.catalog_entries[1] = dict(new, pricing=entry(new_id, .000003)["pricing"])
+            client.portal.call(rt.update)
+            self.assertEqual(rt.router.choose(BODY, rt.settings.value, rt.models.value)[0], A)
+            self.catalog_entries = [entry(A)]
+            client.portal.call(rt.update)
+            self.assertNotIn(new_id, rt.models.value)
+
+    def test_delivery_history_distinguishes_unknown(self):
+        import time
+        from routing import operations_rank
+        stats = dict(profile="AUTO FREE", task="CODING", language="python", start=time.monotonic())
+        for outcome, charge in [("stop", .002), ("length", .003), ("unknown", None), ("cancelled", None)]:
+            server.record(A, .001, charge, dict(stats, finish=outcome))
+        records = server.recent_operations()[A, "CODING", "python"]
+        self.assertEqual(len(records), 2)
+        self.assertAlmostEqual(operations_rank(records, .001)[1], .005)
+
+    def test_catalog_price_overrides(self):
+        timed = entry("test/paid", .000001)
+        timed["pricing"]["overrides"] = [
+            {"utc_start": 100, "utc_end": 400, "utc_days": ["monday"], "completion": ".000004"}
+        ]
+        self.assertEqual(catalog([timed])["test/paid"]["pricing"],
+                         {"prompt": .000001, "completion": .000004})
+        timed["pricing"]["overrides"][0]["completion"] = "invalid"
+        self.assertNotIn("test/paid", catalog([timed, entry(A)]))
+
+    def test_quality_version(self):
+        import routing
+        folder = self.path / "evidence"
+        folder.mkdir()
+        with patch.object(routing, "ROOT", self.path):
+            for version in (1, 2):
+                (folder / "quality.json").write_text(json.dumps(dict(version=version, models={A: {}})))
+                self.assertEqual(Router().samples, {A: {}} if version == 1 else {})
+        for bad in (True, -1, float("nan"), "0"):
+            samples = {A: {"python": dict(accepted=True, attempts=1, usd=bad)}}
+            self.assertEqual(routing.evidence_rank(samples, A, "python", .001), (0, .001))
+
+    def test_task_evidence(self):
+        cfg = Settings(approved=["test/paid"]).model_dump()
+        entries = catalog([entry(A), entry("test/paid", .000001)])
+        router = Router()
+        router.samples = {A: {"python": {"accepted": False, "attempts": 2, "usd": 0}},
+                          "test/paid": {"python": {"accepted": True, "attempts": 1, "usd": .003}}}
+        self.assertEqual(router.choose(BODY, cfg, entries)[0], "test/paid")
+        cfg["active"] = "AUTO FREE"
+        self.assertEqual(router.choose(BODY, cfg, entries)[0], A)
+        cfg["active"] = "AUTO ECONOMIC"
+        cfg["blocked"] = ["test/paid"]
+        self.assertEqual(router.choose(BODY, cfg, entries)[0], A)
+        cfg["blocked"] = []
+        cfg["approved"] = []
+        self.assertEqual(router.choose(BODY, cfg, entries)[0], A)
 
     def test_schema(self):
         import jsonschema
@@ -195,6 +376,12 @@ class Tests(unittest.TestCase):
             self.assertTrue(window.isVisible())
             window.profile.setCurrentText("AUTO CREATIVE")
             self.assertEqual(Store().value["active"], "AUTO CREATIVE")
+            from PySide6.QtWidgets import QDialog, QTableWidget
+            def inspect_history(dialog):
+                self.assertEqual(len(dialog.findChildren(QTableWidget)), 2)
+                self.assertGreater(dialog.findChildren(QTableWidget)[-1].columnCount(), 5)
+            with patch.object(QDialog, "exec", inspect_history):
+                window.history()
             window.close()
             self.assertTrue(window.isHidden())
             window.tray.hide()

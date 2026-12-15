@@ -16,7 +16,7 @@ def rows(path):
         return [r for r in csv.DictReader(f) if all(v is not None and v != "" for v in r.values())]
 
 
-def summarize():
+def summarize(prefix="stability"):
     result = ["# Estabilidade / Endurance", "",
               "Medições por amostragem, sem inferência real. Simulated upstream, sampled availability. "
               "CPU % of one core. RSS in MiB. Latency in ms. / CPU relativa a um núcleo. RSS em MiB. Latência em ms.", "",
@@ -28,7 +28,7 @@ def summarize():
               "|---|---|---|---|---|---|---|---|"]
     complete = True
     for minutes in (30, 120, 480, 1440):
-        path = ROOT / f"stability-{minutes}.csv"
+        path = ROOT / f"{prefix}-{minutes}.csv"
         data = rows(path)
         if not data or float(data[-1]["elapsed_s"]) < 60*minutes:
             complete = False
@@ -60,11 +60,12 @@ def summarize():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--watch", action="store_true")
+    parser.add_argument("--revision", action="store_true")
     args = parser.parse_args()
     deadline = time.monotonic() + 25 * 3600
     while True:
-        text, done = summarize()
-        (ROOT / "soak-live.md").write_text(text, encoding="utf8")
+        text, done = summarize("stability-recheck" if args.revision else "stability")
+        (ROOT / ("soak-recheck.md" if args.revision else "soak-live.md")).write_text(text, encoding="utf8")
         if not args.watch or done or time.monotonic() > deadline:
             break
         time.sleep(60)

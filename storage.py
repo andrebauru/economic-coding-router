@@ -4,6 +4,7 @@ import os
 import secrets
 import tempfile
 import time
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -50,6 +51,7 @@ class Settings(BaseModel):
     grace: int = Field(default=8, ge=1, le=120)
     notices: list[str] = Field(default_factory=lambda: NOTICES.copy())
     approved: list[ModelID] = []
+    economic_rates: dict[ModelID, dict[str, Price]] = {}
     premium: list[ModelID] = []
     blocked: list[ModelID] = []
     providers: list[str] = []
@@ -65,6 +67,11 @@ class Settings(BaseModel):
             raise ValueError()
         if set(self.approved) & set(self.premium):
             raise ValueError()
+        if not self.economic_rates.keys() <= set(self.approved):
+            raise ValueError()
+        if any(not {"prompt", "completion"} <= rates.keys() or not any(rates.values())
+               for rates in self.economic_rates.values()):
+            raise ValueError()
         return self
 
 
@@ -74,6 +81,9 @@ class Entry(BaseModel):
     inputs: list[str] = ["text"]
     context: int = Field(default=0, ge=0)
     streaming: bool | None = None
+    expires: date | None = None
+    max_output: int | None = Field(default=None, gt=0)
+    benchmarks: dict[str, Price] = {}
 
     @model_validator(mode="after")
     def check(self):
@@ -88,7 +98,7 @@ catalog_type = TypeAdapter(dict[ModelID, Entry])
 def validate(name, data):
     json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
     if name == "models":
-        return {k: v.model_dump() for k, v in catalog_type.validate_python(data).items()}
+        return {k: v.model_dump(mode="json") for k, v in catalog_type.validate_python(data).items()}
     if not isinstance(data, dict):
         raise ValueError()
     if data.get("version", 1) == 1:

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumo — Cafes Especiais do Japão</title>
+    <style>
+        :root {
+            --bg: #0D1117;
+            --surface: #161B22;
+            --primary: #F0F6FC;
+            --accent: #E3B341;
+            --accent-glow: rgba(227, 179, 65, 0.2);
+            --muted: #8B949E;
+            --border: #30363D;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-cta {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-cta:hover, .nav-cta:focus {
+            border-color: var(--accent);
+            color: var(--accent);
+            outline: none;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 1rem 4rem 1rem;
+            position: relative;
+        }
+
+        /* Pure CSS Minimalist Coffee Dripper / Cloud Artwork */
+        .kumo-art {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dripper-cone {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-top: 60px solid var(--accent);
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .dripper-cone::after {
+            content: '';
+            position: absolute;
+            top: -70px;
+            left: -50px;
+            width: 100px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        .steam {
+            position: absolute;
+            top: -20px;
+            width: 2px;
+            height: 20px;
+            background: var(--muted);
+            border-radius: 2px;
+            animation: steam 2s linear infinite;
+            opacity: 0;
+        }
+
+        .steam:nth-child(2) { left: 45%; animation-delay: 0.6s; }
+        .steam:nth-child(3) { left: 55%; animation-delay: 1.2s; }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        h1 strong {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 600;
+            text-decoration: none;
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--accent-glow);
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .menu-section {
+            padding: 6rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 4rem;
+            letter-spacing: 0.05em;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .menu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .menu-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .card-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .card-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-origin {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--primary);
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes steam {
+            0% { transform: translateY(0) scaleX(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-30px) scaleX(1.5); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .dripper-cone, .steam, .menu-card, .btn-primary {
+                animation: none !important;
+                transition: none !important;
+            }
+            .menu-card:hover, .btn-primary:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">KUMO 雲</a>
+        <a href="#menu" class="nav-cta">Explorar Cafés</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="kumo-art" aria-hidden="true">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="dripper-cone"></div>
+            </div>
+            <h1>Café que flutua <br>acima do <strong>comum</strong>.</h1>
+            <p>Torrefação artesanal inspirada na serenidade e precisão da cultura japonesa. Grãos selecionados, torra milimétrica.</p>
+            <a href="#menu" class="btn-primary">Descubra os Lotes</a>
+        </section>
+
+        <section id="menu" class="menu-section">
+            <h2 class="section-title">Lotes Atuais</h2>
+            <div class="menu-grid">
+                                <div class="menu-card">
+                    <div>
+                        <div class="card-tag">Série Limitada</div>
+                        <h3 class="card-title">Kumo Uji</h3>
+                        <p class="card-desc">Notas sensoriais delicadas de flor de cerejeira, yuzu e doçura equilibrada, cultivado em altitude elevada.</p>
+                    </div>
+                    <div class="card-origin">Origem: Uji, Japão</div>
+                </div>
+                                <div class="menu-card">
+                    <div>
+                        <div class="card-tag">Série Limitada</div>
+                        <h3 class="card-title">Kumo Nara</h3>
+                        <p class="card-desc">Notas sensoriais delicadas de flor de cerejeira, yuzu e doçura equilibrada, cultivado em altitude elevada.</p>
+                    </div>
+                    <div class="card-origin">Origem: Nara, Japão</div>
+                </div>
+                                <div class="menu-card">
+                    <div>
+                        <div class="card-tag">Série Limitada</div>
+                        <h3 class="card-title">Kumo Kobe</h3>
+                        <p class="card-desc">Notas sensoriais delicadas de flor de cerejeira, yuzu e doçura equilibrada, cultivado em altitude elevada.</p>
+                    </div>
+                    <div class="card-origin">Origem: Kobe, Japão</div>
+                </div>
+                            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kumo Roasters. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>

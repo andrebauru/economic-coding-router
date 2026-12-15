@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Azul — Festival de Jazz no Litoral</title>
+<style>
+  :root{
+    --azul:#0b2a4a;
+    --azul2:#123f6d;
+    --coral:#ff6b5e;
+    --areia:#f4e9d4;
+    --agua:#5ec6d6;
+    --texto:#10233a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Trebuchet MS',Verdana,sans-serif;
+    color:var(--texto);
+    background:var(--areia);
+    line-height:1.55;
+  }
+  header{
+    position:relative;
+    background:linear-gradient(160deg,var(--azul) 0%,var(--azul2) 60%,#1d5d92 100%);
+    color:#fff;
+    overflow:hidden;
+    padding:clamp(28px,6vw,72px) clamp(20px,5vw,64px) clamp(120px,22vw,200px);
+  }
+  .faixa{
+    font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--areia);margin:0 0 10px
+  }
+  h1{
+    font-family:'Arial Black','Trebuchet MS',sans-serif;
+    font-size:clamp(2.6rem,11vw,7rem);
+    line-height:.88;
+    letter-spacing:-.03em;
+    text-transform:uppercase;
+    margin:0;
+    color:#fff;
+    text-shadow:4px 4px 0 var(--coral);
+  }
+  h1 .azul{display:block;color:var(--agua)}
+  header p.maxi{
+    max-width:34ch;margin:18px 0 0;font-size:clamp(.95rem,2.4vw,1.15rem);color:#e6f3f9
+  }
+  .cta{
+    display:inline-block;margin-top:22px;
+    padding:14px 26px;
+    background:var(--coral);color:#1a0b0b;
+    font-weight:bold;text-transform:uppercase;letter-spacing:.06em;
+    text-decoration:none;border-radius:6px;
+    box-shadow:0 4px 0 #b8433a;
+  }
+  .cta:hover,.cta:focus{background:#ff897c;outline:3px solid #fff;outline-offset:2px}
+  /* Onda CSS */
+  .ondas{
+    position:absolute;left:0;right:0;bottom:-2px;height:clamp(90px,18vw,170px);
+  }
+  .onda{
+    position:absolute;left:0;bottom:0;width:200%;height:100%;
+    background-repeat:repeat-x;
+    background-size:50% 100%;
+  }
+  .onda1{
+    background-image:radial-gradient(ellipse 44% 78% at 50% 100%,var(--agua) 62%,transparent 63%);
+    background-size:40% 100%;
+    animation:mover 14s linear infinite;
+    opacity:.95;
+  }
+  .onda2{
+    background-image:radial-gradient(ellipse 44% 78% at 50% 100%,#2f7fb5 62%,transparent 63%);
+    background-size:52% 100%;
+    bottom:12px;
+    animation:mover 22s linear infinite reverse;
+    opacity:.9;
+  }
+  .onda3{
+    background-image:radial-gradient(ellipse 44% 78% at 50% 100%,var(--azul) 62%,transparent 63%);
+    background-size:60% 100%;
+    bottom:26px;
+    animation:mover 30s linear infinite;
+    opacity:.75;
+  }
+  @keyframes mover{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  main{max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(20px,5vw,48px)}
+  section{margin-bottom:clamp(28px,5vw,54px)}
+  h2{
+    font-family:'Arial Black','Trebuchet MS',sans-serif;
+    text-transform:uppercase;letter-spacing:-.02em;
+    font-size:clamp(1.6rem,5vw,2.6rem);
+    color:var(--azul);margin:0 0 18px;line-height:1;
+  }
+  #menu{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  }
+  .show{
+    background:#fff;
+    border-left:8px solid var(--azul);
+    padding:18px 20px;
+    border-radius:6px;
+    box-shadow:0 2px 10px rgba(11,42,74,.12);
+  }
+  .show .dia{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#2f5d86;font-weight:bold}
+  .show .hora{font-size:.9rem;color:#4a5a6a}
+  .show h3{
+    margin:6px 0 8px;font-family:'Arial Black',sans-serif;
+    text-transform:uppercase;font-size:1.5rem;letter-spacing:-.01em;color:var(--azul)
+  }
+  .show p{margin:0;font-size:.95rem;color:#25384a}
+  .faixa2{
+    background:var(--azul);color:var(--areia);
+    padding:clamp(24px,5vw,48px);
+    border-radius:10px;
+    text-align:center;
+  }
+  .faixa2 h2{color:var(--areia)}
+  .faixa2 p{max-width:52ch;margin:0 auto;color:#cfe6f4}
+  footer{
+    background:var(--azul);color:#cfe6f4;
+    padding:24px 20px;text-align:center;font-size:.85rem
+  }
+  footer strong{color:var(--agua)}
+  a:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+    .onda1,.onda2,.onda3{animation:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="faixa">Litoral · Festival de Jazz</p>
+  <h1>Maré <span class="azul">Azul</span></h1>
+  <p class="maxi">Três dias de jazz à beira-mar, com o som das ondas marcando o compasso.</p>
+  <a class="cta" href="#menu">Ver programação</a>
+  <div class="ondas" aria-hidden="true">
+    <div class="onda onda3"></div>
+    <div class="onda onda2"></div>
+    <div class="onda onda1"></div>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="menu-titulo">
+    <h2 id="menu-titulo">Programação</h2>
+    <div id="menu">
+            <article class="show" style="border-left-color:#f6b93b">
+        <span class="dia">Sexta · <span class="hora">19h</span></span>
+        <h3>Sol</h3>
+        <p>Abertura ao pôr do sol com trio de sopros e percussão</p>
+      </article>
+            <article class="show" style="border-left-color:#63cdda">
+        <span class="dia">Sábado · <span class="hora">21h</span></span>
+        <h3>Lua</h3>
+        <p>Noite de standards sob a maré alta</p>
+      </article>
+            <article class="show" style="border-left-color:#4b7bec">
+        <span class="dia">Domingo · <span class="hora">17h</span></span>
+        <h3>Mar</h3>
+        <p>Encerramento com coral e piano</p>
+      </article>
+          </div>
+  </section>
+  <section class="faixa2" aria-labelledby="local-titulo">
+    <h2 id="local-titulo">Onde e quando</h2>
+    <p>Ponta do Farol, orla norte da cidade. Entrada gratuita, classificação livre. Traga seu canga e venha ouvir o mar em compasso de jazz.</p>
+  </section>
+</main>
+<footer>
+  <p><strong>Maré Azul</strong> — Festival de Jazz Litorâneo · Informações: contato@mareazul.example</p>
+</footer>
+</body>
+</html>

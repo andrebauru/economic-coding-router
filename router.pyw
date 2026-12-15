@@ -95,6 +95,7 @@ class Window(QWidget):
             self.form.addRow(check)
         self.button("Salvar configurações", self.save)
         self.button("Autorizar / avaliar modelo selecionado", self.approve)
+        self.button("Solicitações e classificação", self.history)
         self.button("Copiar YAML do Continue", self.copy_yaml)
         self.button("Aplicar no Continue…", self.apply_yaml)
         self.notice_actions = {}
@@ -284,11 +285,26 @@ class Window(QWidget):
         name = self.model.currentText().strip()
         if name not in self.catalog.value or name.startswith("openrouter/"):
             return self.alert("Selecione um modelo específico do catálogo.")
+        rates = self.catalog.value[name]["pricing"]
+        scoped = "Econômico e equivalentes (pode cobrar)"
+        options = ["Bloquear", "Econômico (pode cobrar)", "Premium apenas manual"]
+        if any(rates.values()):
+            options.append(scoped)
         choice, ok = QInputDialog.getItem(self, TITLE, "Autorização para " + name,
-                                          ["Bloquear", "Econômico (pode cobrar)", "Premium apenas manual"], 0, False)
+                                          options, 0, False)
         if not ok:
             return
+        if choice == scoped and QMessageBox.question(
+                self, TITLE, "Autorizar também modelos atuais e futuros por até as tarifas usuais "
+                f"deste modelo? Entrada US$ {rates['prompt'] * 1e6:g}/M, "
+                f"saída US$ {rates['completion'] * 1e6:g}/M. A seleção automática pode gerar cobranças."
+        ) != QMessageBox.Yes:
+            return
         updated = dict(self.settings)
+        updated["economic_rates"] = {key: value for key, value in self.settings.get("economic_rates", {}).items()
+                                     if key != name}
+        if choice == scoped:
+            updated["economic_rates"][name] = rates.copy()
         for field in ["blocked", "approved", "premium"]:
             updated[field] = [m for m in updated[field] if m != name]
         if choice == "Bloquear":
@@ -316,6 +332,74 @@ class Window(QWidget):
                 self.alert("Continue configurado")
             except Exception:
                 self.alert("Falha ao aplicar o YAML")
+
+    def history(self):
+        import sqlite3
+        from contextlib import closing
+        from PySide6.QtWidgets import QDialog, QVBoxLayout, QTabWidget, QTableWidget, QTableWidgetItem
+        from routing import local_results, metrics, evidence_rank
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Decisões do roteador")
+        dialog.resize(1050, 520)
+        tabs = QTabWidget()
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(tabs)
+        layout.addWidget(QLabel("— sem confirmação  ·  Confiança por volume de amostras, sem garantia estatística"))
+
+        def table(title, headers, rows):
+            view = QTableWidget(len(rows), len(headers))
+            view.setHorizontalHeaderLabels(headers)
+            view.setEditTriggers(QTableWidget.NoEditTriggers)
+            for i, row in enumerate(rows):
+                for j, value in enumerate(row):
+                    text = "—" if value is None else f"{value:.8f}" if isinstance(value, float) else str(value)
+                    item = QTableWidgetItem(text)
+                    item.setToolTip(text)
+                    view.setItem(i, j, item)
+            view.resizeColumnsToContents()
+            for col in range(len(headers)):
+                width = max([view.columnWidth(col)] + [
+                    view.fontMetrics().horizontalAdvance(view.item(i, col).text()) + 24
+                    for i in range(min(200, len(rows)))])
+                view.setColumnWidth(col, width)
+            tabs.addTab(view, title)
+
+        rows = []
+        if (DATA / "usage.db").exists():
+            try:
+                with closing(sqlite3.connect(DATA / "usage.db", timeout=.2)) as db:
+                    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                    details = "d.category,d.complexity,d.reason" if "decisions_v1" in tables else "NULL,NULL,NULL"
+                    join = " LEFT JOIN decisions_v1 d ON d.usage_id=u.rowid" if "decisions_v1" in tables else ""
+                    if "response_stats" in tables:
+                        rows = db.execute(f"""SELECT datetime(at,'unixepoch','localtime'),model,profile,
+                            {details},language,estimated,confirmed,input_tokens,output_tokens,elapsed_ms,finish,served
+                            FROM usage u LEFT JOIN response_stats s ON s.usage_id=u.rowid {join}
+                            ORDER BY u.rowid DESC""").fetchall()
+            except sqlite3.Error:
+                layout.addWidget(QLabel("Histórico indisponível"))
+        table("Solicitações", ["Data", "Modelo", "Perfil", "Categoria", "Complexidade", "Motivo",
+              "Linguagem", "Est. USD", "Real USD", "Entrada", "Saída", "ms", "Fim", "Servido"], rows)
+        samples = local_results()
+        ranking = []
+        for name, tasks in samples.items():
+            if not isinstance(tasks, dict):
+                continue
+            for key, sample in tasks.items():
+                try:
+                    m = metrics(sample)
+                    score = evidence_rank(samples, name, key, 0)[0]
+                    ranking.append((key, -score, name, m))
+                except (KeyError, AttributeError, TypeError, ValueError, OverflowError):
+                    continue
+        table("Evidências por categoria", ["Categoria", "Modelo", "Sinal", "N", "Confiança", "Sucesso",
+              "USD/sucesso", "Disponível", "Tempo médio", "Correções/tarefa"],
+              [(key, name, f"{-neg:.3f}", m["n"], m["confidence"], f"{m['rate']:.0%}", m["unit"],
+                f"{m['availability']:.0%}", f"{m['seconds']:.2f}s", f"{m['repairs']:.2f}")
+               for key, neg, name, m in sorted(ranking, key=lambda r: (
+                   r[0], not r[3]["wins"], r[1], r[2]))])
+        dialog.exec()
 
     def credits(self):
         used, balance = self.info.get("used"), self.info.get("balance")

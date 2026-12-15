@@ -1,0 +1,113 @@
+[
+  {
+    "width": 360,
+    "load_ms": 419.07,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        16000,
+        12000,
+        10000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "\"Arial Black\", \"Helvetica Neue\", Arial, sans-serif",
+      "document_height": 1553,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 768,
+    "load_ms": 105.42,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        16000,
+        12000,
+        10000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "\"Arial Black\", \"Helvetica Neue\", Arial, sans-serif",
+      "document_height": 1502,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "load_ms": 134.87,
+    "js_errors": 0,
+    "checks": {
+      "fits": true,
+      "lang": true,
+      "title": true,
+      "h1": true,
+      "alt": true,
+      "viewport": true,
+      "controls": true,
+      "visible_bounds": true,
+      "tab": true,
+      "menu": true
+    },
+    "visual": {
+      "animation_ms": [
+        16000,
+        12000,
+        10000
+      ],
+      "reduced_animation_ms": [],
+      "keyboard_focus": true,
+      "typography": "\"Arial Black\", \"Helvetica Neue\", Arial, sans-serif",
+      "document_height": 1507,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 5
+          }
+        ]
+      }
+    }
+  }
+]
