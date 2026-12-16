@@ -1,3 +1,23 @@
+# 2026-12-16 · Unified upgrade preview / Atualização unificada
+
+| Check / Verificação | Scope and result / Escopo e resultado |
+|---|---|
+| Python suite | **28 passed.** Temporary SQLite, local fixtures and MockTransport. Rules CRUD and backup safety, legacy ledger migration, precise and deduplicated costs, session binding, output formats, private author profile, README and license application, mocked Git metadata, dynamic routing, authorization and SSE. |
+| Continue 2.0.0 | Installed extension schema and extracted loader logic checked offline with fixtures. Eight Markdown rules discovered in the simulated global directory. Six general rules apply without file context. The design rule matches frontend file context and respects an off policy. The publishing rule is available on demand. The installed configuration and rules directory were not written. |
+| Qt desktop | Offscreen local smoke test with synthetic usage and a project. Opened native tabs in Portuguese and English, rendered all eight chart selections and exercised the Qt clipboard for report, usage and model evidence. Also opened the rule previews and author editor. |
+| Windows supervisor | Short isolated regression on loopback port 18999. Simulated upstream, real process and socket checks. UI restart preserved the API instance. The API recovered from exit and suspension, networking recovered, manual stop/start worked, and shutdown under SSE load released the port. Final sample at 12.7 s showed 205.75 MiB summed RSS across launcher and worker processes, 5.33 ms health latency and zero sampled errors/restarts during the measurement window. The running router occupied port 8000. |
+| Supporting checks | Python syntax, diff whitespace check, `pip check` and `pip_audit --local` passed. Both stored series reconciled offline. The browser fixture passed nine checks at each of 360, 768 and 1440 px. The public metadata-only catalog audit accepted 349 of 473 entries in a temporary copy. The soak report reader ran against available measurements. |
+| Ponta a ponta / End to end | No live Continue inference, live billing reconciliation or production data migration was performed. The older live observations below describe the earlier revision. No new soak campaign or default-port interruption. **Additional inference spend USD 0.** |
+
+Reprodução rápida / Quick reproduction:
+
+~~~powershell
+.\.venv\Scripts\python.exe -m unittest -v test_router test_upgrade
+.\.venv\Scripts\python.exe stability.py --regression --port 18999
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pip_audit --local
+~~~
+
 # Testes / Tests · 2026-12-15
 
 ## Preview · seleção dinâmica / Dynamic routing

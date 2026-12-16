@@ -2,6 +2,15 @@
 
 ## Matriz atual / Current matrix
 
+| Atualização / Upgrade | Evidência / Evidence | Estado / Status |
+|---|---|---|
+| Regras e compatibilidade / Continue rules and compatibility | [Rules](rule_manager.py), [tests](TEST_REPORT.md) | Oito regras testadas com diretório temporário e lógica do Continue 2.0.0 instalada. A ativação ao vivo depende do perfil. / Eight temporary rule fixtures checked with installed 2.0.0 loader logic. |
+| Autoria, licença e Git / Author, license and Git | [Profile](author_profile.py), [tests](test_upgrade.py) | Perfil privado, backup, prévia e aplicação validados com repositório temporário e Git simulado. / Private profile, backup, preview and application checked in temporary data with mocked Git. |
+| Contabilidade, projetos e exportação / Accounting, projects and export | [Ledger](usage.py), [tests](TEST_REPORT.md) | Migração, backup, geração duplicada, filtros de sessão, uso sem projeto e formatos validados com dados sintéticos. / Migration, backup, duplicate generations, session filters, unassigned usage and export formats checked with synthetic data. |
+| Interface e modelos / Desktop and models | [Qt views](desktop_tools.py), [model evidence](model_intelligence.py), [tests](TEST_REPORT.md) | Qt offscreen com gráficos e clipboard. Catálogo público por GET e roteamento em mocks. / Native charts and clipboard offscreen. Public catalog GET and mocked routing. |
+| Supervisor e ponta a ponta / Supervisor and end to end | [Windows regression](TEST_REPORT.md) | Processos e sockets reais em porta isolada com upstream simulado. Inference ponta a ponta desta revisão pendente, em preview. / Real isolated Windows processes and sockets with simulated upstream. Live inference remains unverified for this preview. |
+
+
 |Escopo / Scope|Evidência / Evidence|Estado e lacuna / Status and gap|
 |---|---|---|
 |Continue · Chat, Agent, Edit, Apply, SSE, tools|[Painel e SQLite / Panel and SQLite](TEST_REPORT.md)|Painel real isolado em 14/12 para AUTO FREE. Rechecagem HTTP em 15/12. Demais perfis validados por catálogo e mocks. / Live isolated AUTO FREE panel on December 14, HTTP recheck on December 15. Other profiles checked by catalog and mocks.|

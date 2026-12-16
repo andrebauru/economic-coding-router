@@ -84,6 +84,9 @@ class Entry(BaseModel):
     expires: date | None = None
     max_output: int | None = Field(default=None, gt=0)
     benchmarks: dict[str, Price] = {}
+    name: str | None = Field(default=None, max_length=160)
+    manufacturer: str | None = Field(default=None, max_length=100)
+    benchmark_date: date | None = None
 
     @model_validator(mode="after")
     def check(self):

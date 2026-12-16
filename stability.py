@@ -61,7 +61,8 @@ def run(seconds, output, regression=False, port=8000):
         sock.bind(("127.0.0.1", port))
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        for file in ["server.py", "resident.py", "storage.py", "routing.py", "router.pyw", "integration.py"]:
+        for file in ("server.py", "resident.py", "storage.py", "routing.py", "router.pyw", "integration.py",
+                     "usage.py", "rule_manager.py", "author_profile.py", "desktop_tools.py", "model_intelligence.py"):
             shutil.copy(ROOT / file, base)
         if (ROOT / "evidence/quality.json").exists():
             (base / "evidence").mkdir()

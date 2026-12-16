@@ -14,6 +14,7 @@ from PySide6.QtWidgets import QInputDialog
 from storage import DATA, Store, NOTICES
 from integration import yaml_config
 from resident import rpc
+from desktop_tools import AuthorDialog, RulesDialog, UsageDialog, notice
 
 TITLE = "Economic Coding Router"
 RUN = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -95,7 +96,9 @@ class Window(QWidget):
             self.form.addRow(check)
         self.button("Salvar configurações", self.save)
         self.button("Autorizar / avaliar modelo selecionado", self.approve)
-        self.button("Solicitações e classificação", self.history)
+        self.button("Uso, modelos e projetos…", self.history)
+        self.button("Regras do Continue…", self.rules)
+        self.button("Perfil de autoria…", self.author)
         self.button("Copiar YAML do Continue", self.copy_yaml)
         self.button("Aplicar no Continue…", self.apply_yaml)
         self.notice_actions = {}
@@ -334,88 +337,34 @@ class Window(QWidget):
                 self.alert("Falha ao aplicar o YAML")
 
     def history(self):
-        import sqlite3
-        from contextlib import closing
-        from PySide6.QtWidgets import QDialog, QVBoxLayout, QTabWidget, QTableWidget, QTableWidgetItem
-        from routing import local_results, metrics, evidence_rank
-
-        dialog = QDialog(self)
-        dialog.setWindowTitle("Decisões do roteador")
-        dialog.resize(1050, 520)
-        tabs = QTabWidget()
-        layout = QVBoxLayout(dialog)
-        layout.addWidget(tabs)
-        layout.addWidget(QLabel("— sem confirmação  ·  Confiança por volume de amostras, sem garantia estatística"))
-
-        def table(title, headers, rows):
-            view = QTableWidget(len(rows), len(headers))
-            view.setHorizontalHeaderLabels(headers)
-            view.setEditTriggers(QTableWidget.NoEditTriggers)
-            for i, row in enumerate(rows):
-                for j, value in enumerate(row):
-                    text = "—" if value is None else f"{value:.8f}" if isinstance(value, float) else str(value)
-                    item = QTableWidgetItem(text)
-                    item.setToolTip(text)
-                    view.setItem(i, j, item)
-            view.resizeColumnsToContents()
-            for col in range(len(headers)):
-                width = max([view.columnWidth(col)] + [
-                    view.fontMetrics().horizontalAdvance(view.item(i, col).text()) + 24
-                    for i in range(min(200, len(rows)))])
-                view.setColumnWidth(col, width)
-            tabs.addTab(view, title)
-
-        rows = []
-        if (DATA / "usage.db").exists():
-            try:
-                with closing(sqlite3.connect(DATA / "usage.db", timeout=.2)) as db:
-                    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-                    details = "d.category,d.complexity,d.reason" if "decisions_v1" in tables else "NULL,NULL,NULL"
-                    join = " LEFT JOIN decisions_v1 d ON d.usage_id=u.rowid" if "decisions_v1" in tables else ""
-                    if "response_stats" in tables:
-                        rows = db.execute(f"""SELECT datetime(at,'unixepoch','localtime'),model,profile,
-                            {details},language,estimated,confirmed,input_tokens,output_tokens,elapsed_ms,finish,served
-                            FROM usage u LEFT JOIN response_stats s ON s.usage_id=u.rowid {join}
-                            ORDER BY u.rowid DESC""").fetchall()
-            except sqlite3.Error:
-                layout.addWidget(QLabel("Histórico indisponível"))
-        table("Solicitações", ["Data", "Modelo", "Perfil", "Categoria", "Complexidade", "Motivo",
-              "Linguagem", "Est. USD", "Real USD", "Entrada", "Saída", "ms", "Fim", "Servido"], rows)
-        samples = local_results()
-        ranking = []
-        for name, tasks in samples.items():
-            if not isinstance(tasks, dict):
-                continue
-            for key, sample in tasks.items():
-                try:
-                    m = metrics(sample)
-                    score = evidence_rank(samples, name, key, 0)[0]
-                    ranking.append((key, -score, name, m))
-                except (KeyError, AttributeError, TypeError, ValueError, OverflowError):
-                    continue
-        table("Evidências por categoria", ["Categoria", "Modelo", "Sinal", "N", "Confiança", "Sucesso",
-              "USD/sucesso", "Disponível", "Tempo médio", "Correções/tarefa"],
-              [(key, name, f"{-neg:.3f}", m["n"], m["confidence"], f"{m['rate']:.0%}", m["unit"],
-                f"{m['availability']:.0%}", f"{m['seconds']:.2f}s", f"{m['repairs']:.2f}")
-               for key, neg, name, m in sorted(ranking, key=lambda r: (
-                   r[0], not r[3]["wins"], r[1], r[2]))])
+        dialog = getattr(self, "usage_dialog", None)
+        if dialog is None:
+            self.usage_dialog = dialog = UsageDialog(self)
+        else:
+            dialog.refresh()
         dialog.exec()
+
+    def rules(self):
+        dialog = RulesDialog(self)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def author(self):
+        try:
+            if not hasattr(self, "author_dialog"):
+                self.author_dialog = AuthorDialog(self)
+            self.author_dialog.exec()
+        except (OSError, ValueError) as exc:
+            notice(self, exc)
 
     def credits(self):
         used, balance = self.info.get("used"), self.info.get("balance")
         if used is None:
             self.commands.put("refresh")
-        text = "Consumo indisponível. Atualização solicitada." if used is None else f"Conta US$ {used:.4f} · saldo US$ {balance:.4f}"
-        import sqlite3
-        from contextlib import closing
-        if (DATA / "usage.db").exists():
-            try:
-                with closing(sqlite3.connect(DATA / "usage.db", timeout=0.2)) as db:
-                    for name, est, actual in db.execute("SELECT model,sum(estimated),sum(confirmed) FROM usage GROUP BY model"):
-                        text += f"\n{name} · estimado US$ {est:.6f} · confirmado {actual if actual is not None else '?'}"
-            except sqlite3.Error:
-                text += " · SQLite indisponível"
-        QMessageBox.information(self, TITLE, text)
+        unknown = "desconhecido"
+        spending = unknown if used is None else f"US$ {used:.4f}"
+        remaining = unknown if balance is None else f"US$ {balance:.4f}"
+        QMessageBox.information(self, TITLE, f"Consumo da conta {spending} · saldo {remaining}")
 
     def populate(self, entries):
         previous = self.model.currentText()

@@ -4,11 +4,14 @@ import hmac
 import json
 import logging
 import os
+import re
 import socket
 import sqlite3
 import time
 import uuid
 from collections import defaultdict, deque
+from decimal import Decimal, InvalidOperation
+from filelock import Timeout
 
 import httpx
 import uvicorn
@@ -18,6 +21,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from routing import Router, catalog, catalog_prices, within_rates, BAD
 from storage import DATA, Store, token, VIRTUAL, upstream_key
+
+from usage import migrate, project_at_dispatch, scope
 
 BASE = "https://openrouter.ai/api/v1/"
 INSTANCE = os.getenv("ECR_INSTANCE") or uuid.uuid4().hex
@@ -37,20 +42,32 @@ def failure(exc):
 
 
 def record(model, estimate, actual, stats):
-    with contextlib.closing(sqlite3.connect(DATA / "usage.db", timeout=2)) as db, db:
-        db.execute("CREATE TABLE IF NOT EXISTS usage (at INTEGER, model TEXT, estimated REAL, confirmed REAL)")
+    path = DATA / "usage.db"
+    estimated_usd = stats.get("estimated_usd")
+    if estimated_usd is None and estimate is not None:
+        estimated_usd = str(estimate)
+    with contextlib.closing(sqlite3.connect(path, timeout=2)) as db, db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='usage_metadata_v1'").fetchone():
+            migrate(path)
         db.execute("""CREATE TABLE IF NOT EXISTS response_stats
             (usage_id INTEGER PRIMARY KEY, profile TEXT, task TEXT, language TEXT, served TEXT,
              input_tokens INTEGER, output_tokens INTEGER, elapsed_ms INTEGER, finish TEXT)""")
         db.execute("""CREATE TABLE IF NOT EXISTS decisions_v1
             (usage_id INTEGER PRIMARY KEY, category TEXT, complexity TEXT, reason TEXT)""")
-        row = db.execute("INSERT INTO usage VALUES (unixepoch(),?,?,?)", (model, estimate, actual))
+        row = db.execute("INSERT INTO usage VALUES (unixepoch(),?,?,?)",
+                         (model, estimate, float(actual) if actual is not None else None))
+        db.execute("INSERT INTO usage_metadata_v1 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            row.lastrowid, stats.get("scope"), stats.get("project"), stats.get("generation"),
+            stats.get("provider"), stats.get("total_tokens"), stats.get("cache_read"),
+            stats.get("cache_write"), stats.get("reasoning"),
+            estimated_usd, str(actual) if actual is not None else None,
+            stats.get("rate_class"), stats.get("inference_ms")))
         db.execute("INSERT INTO decisions_v1 VALUES (?,?,?,?)",
                    (row.lastrowid, stats.get("category"), stats.get("level"), stats.get("reason")))
         db.execute("INSERT INTO response_stats VALUES (?,?,?,?,?,?,?,?,?)",
                    (row.lastrowid, stats["profile"], stats["task"], stats["language"], stats.get("served"),
                     stats.get("prompt_tokens"), stats.get("completion_tokens"),
-                    int((time.monotonic()-stats["start"])*1000), stats.get("finish")))
+                    stats.get("elapsed_ms", int((time.monotonic()-stats["start"])*1000)), stats.get("finish")))
 
 
 def recent_operations():
@@ -354,7 +371,15 @@ async def read_body(request):
 def cost(data):
     usage = data.get("usage") or {}
     value = usage.get("cost") if isinstance(usage, dict) else None
-    return value if type(value) in (int, float) and value >= 0 else None
+    if type(value) not in (int, float, Decimal):
+        return None
+    try:
+        amount = Decimal(str(value))
+        if amount.is_finite() and 0 <= amount <= 10**9 and abs(amount.as_tuple().exponent) <= 100:
+            return amount
+    except InvalidOperation:
+        pass
+    return None
 
 
 def serial_tools(data):
@@ -374,15 +399,30 @@ def serial_tools(data):
 def observe(stats, data):
     if not isinstance(data, dict):
         return
+    generation = data.get("id")
+    if isinstance(generation, str) and generation.startswith("gen-"):
+        stats["generation"] = scope(generation)
+    provider = data.get("provider")
+    if isinstance(provider, str) and provider.isprintable() and 0 < len(provider) <= 80:
+        stats["provider"] = provider
     name = data.get("model")
-    if isinstance(name, str) and name in stats["catalog"]:
+    if isinstance(name, str) and len(name) <= 160 and re.fullmatch(r"[\w.-]+/[\w.:-]+", name, re.ASCII):
         stats["served"] = name
     usage = data.get("usage")
     if isinstance(usage, dict):
-        for field in ("prompt_tokens", "completion_tokens"):
+        for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
             n = usage.get(field)
             if type(n) is int and 0 <= n <= 10**9:
                 stats[field] = n
+        for group, field, target in (
+            ("prompt_tokens_details", "cached_tokens", "cache_read"),
+            ("prompt_tokens_details", "cache_write_tokens", "cache_write"),
+            ("completion_tokens_details", "reasoning_tokens", "reasoning"),
+        ):
+            details = usage.get(group)
+            n = details.get(field) if isinstance(details, dict) else None
+            if type(n) is int and 0 <= n <= 10**9:
+                stats[target] = n
     choices = data.get("choices")
     if isinstance(choices, list) and choices and isinstance(choices[0], dict):
         choice = choices[0]
@@ -398,9 +438,13 @@ async def save_result(model, estimate, actual, stats):
     if stats.get("recorded"):
         return
     stats["recorded"] = True
+    ended = time.monotonic()
+    stats["elapsed_ms"] = int((ended - stats["start"]) * 1000)
+    if "inference_start" in stats:
+        stats["inference_ms"] = int((ended - stats["inference_start"]) * 1000)
     try:
         await asyncio.to_thread(record, model, estimate, actual, stats)
-    except sqlite3.Error:
+    except (sqlite3.Error, OSError, Timeout):
         logging.warning("usage unavailable")
 
 
@@ -470,6 +514,7 @@ async def stream(response, rt, model, estimate, stats, legacy=False):
                 try:
                     data = json.loads(line[5:])
                     if isinstance(data, dict):
+                        precise_cost = cost(json.loads(line[5:], parse_float=Decimal)) if "usage" in data else None
                         if stats.get("serial") and serial_tools(data):
                             line = "data: " + json.dumps(data)
                         observe(stats, data)
@@ -479,9 +524,8 @@ async def stream(response, rt, model, estimate, stats, legacy=False):
                             rt.available = False
                         if legacy:
                             line = "data: " + json.dumps(completion(data, stops))
-                        amount = cost(data)
-                        if amount is not None:
-                            actual = amount
+                        if precise_cost is not None:
+                            actual = precise_cost
                 except ValueError:
                     pass
             yield (line + "\n").encode()
@@ -501,14 +545,28 @@ async def stream(response, rt, model, estimate, stats, legacy=False):
 @app.post("/v1/chat/completions")
 async def chat(request: Request):
     rt = app.state.rt
-    if rt.stopping or not rt.key:
-        return error(503, "stopping" if rt.stopping else "missing_key")
-    if request.headers.get("content-type", "").split(";")[0].lower() != "application/json":
-        return error(415, "JSON")
+    started = time.monotonic()
+    fingerprint = scope(request.headers.get("x-session-id"))
+    project = None
+    if fingerprint:
+        with contextlib.suppress(sqlite3.Error, OSError, ValueError):
+            project = await asyncio.to_thread(project_at_dispatch, DATA / "usage.db", fingerprint)
     legacy = request.url.path == "/v1/completions"
     cfg = rt.settings.value
     if legacy:
         cfg = dict(cfg, active="AUTO FREE")
+    attribution = dict(scope=fingerprint, project=project, start=started)
+
+    async def reject(code, message, model=None, estimate=None, details=None):
+        details = details or dict(attribution, profile=cfg["active"], task=None, language=None)
+        details["finish"] = f"rejected HTTP {code}"
+        await save_result(model, estimate, None, details)
+        return error(code, message)
+
+    if rt.stopping or not rt.key:
+        return await reject(503, "stopping" if rt.stopping else "missing_key")
+    if request.headers.get("content-type", "").split(";")[0].lower() != "application/json":
+        return await reject(415, "JSON")
     try:
         body = await read_body(request)
         requested = body.pop("model", "economic-router")
@@ -523,13 +581,14 @@ async def chat(request: Request):
                      ",".join(sorted(body)))
         parallel = body.get("parallel_tool_calls")
         if parallel is not None and type(parallel) is not bool:
-            return error(400, "parallel_tool_calls")
+            return await reject(400, "parallel_tool_calls")
         if parallel is not None:
             body.pop("parallel_tool_calls")
         decision = {}
         model, estimate, task, language = rt.router.choose(body, cfg, rt.models.value, request.headers.get("x-session-id", ""), decision)
-        stats = dict(**decision, profile=cfg["active"], task=task, language=language,
-                     catalog=rt.models.value, start=time.monotonic())
+        stats = dict(attribution, **decision, profile=cfg["active"], task=task, language=language,
+                     catalog=rt.models.value)
+        stats["rate_class"] = "Paid" if any(rt.models.value[model]["pricing"].values()) else "Free"
         logging.info("selection task=%s id=%s", task, model)
         if parallel is not None and "parallel_tool_calls" in rt.models.value[model]["params"]:
             body["parallel_tool_calls"] = parallel
@@ -551,7 +610,7 @@ async def chat(request: Request):
                 providers = []
             if not providers:
                 rt.router.failed[model] = time.monotonic() + 60
-                return error(503, "no compatible economic provider")
+                return await reject(503, "no compatible economic provider", model, estimate, stats)
             body["provider"]["only"] = providers
             body["provider"]["max_price"] = {
                 "prompt": price["prompt"] * 1_000_000, "completion": price["completion"] * 1_000_000,
@@ -561,13 +620,14 @@ async def chat(request: Request):
             body["provider"]["only"] = cfg["providers"]
         req = rt.client.build_request("POST", "chat/completions", json=body, headers=rt.auth)
     except (TypeError, ValueError, RecursionError):
-        return error(400, "invalid request")
+        return await reject(400, "invalid request")
     except LookupError:
         rt.notify("model", "Nenhum modelo autorizado compatível")
-        return error(503, "no compatible approved model")
+        return await reject(503, "no compatible approved model")
     rt.last_model = model
     rt.available = None
     try:
+        stats["inference_start"] = time.monotonic()
         pending = asyncio.create_task(rt.client.send(req, stream=True))
         try:
             while not pending.done():
@@ -610,7 +670,7 @@ async def chat(request: Request):
                     stats["finish"] = "error"
                 elif stats.get("finish") in ("stop", "tool_calls", "function_call") and not stats.get("delivered_payload"):
                     stats["finish"] = "unknown"
-                actual = cost(response.json())
+                actual = cost(json.loads(await response.aread(), parse_float=Decimal))
                 if legacy:
                     return JSONResponse(completion(data, stats.get("local_stop"), final=True))
             return Response(raw, media_type="application/json")

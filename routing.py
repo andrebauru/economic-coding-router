@@ -4,6 +4,7 @@ import json
 import re
 import time
 from datetime import date
+from decimal import Decimal
 
 from storage import Entry, ModelID, Price, TypeAdapter, ROOT
 
@@ -71,6 +72,7 @@ def catalog(rows):
             entry = Entry(pricing=pricing, params=row.get("supported_parameters", []),
                           inputs=row["architecture"]["input_modalities"], context=row["context_length"],
                           expires=row.get("expiration_date"), benchmarks=benchmark_scores(row),
+                          name=row.get("name"), manufacturer=row.get("manufacturer"),
                           max_output=(row.get("top_provider") or {}).get("max_completion_tokens") or None)
             result[name] = entry.model_dump(mode="json")
         except (AttributeError, ValueError, TypeError, KeyError):
@@ -122,12 +124,13 @@ def local_results():
         return {}
 
 
-def metrics(sample):
+def metrics(sample, precise=False):
     # One historical outcome plus independent attempts, never count a fix twice.
     runs = [sample, *sample.get("trials", [])]
     if not runs or len(runs) > 10000:
         raise ValueError()
-    wins = fixes = seconds = spend = available = quality = 0
+    wins = fixes = seconds = available = quality = 0
+    spend = Decimal(0) if precise else 0
     known = True
     for r in runs:
         ok, attempts, usd = r["accepted"], r["attempts"], r["usd"]
@@ -140,14 +143,14 @@ def metrics(sample):
         wins += ok
         fixes += attempts - 1
         known = known and not r.get("unknown_cost", False)
-        spend += usd
+        spend += Decimal(str(usd)) if precise else usd
         seconds += elapsed
         quality += grade
         available += r.get("available", True) is True
     n = len(runs)
     return dict(n=n, wins=wins, rate=wins/n, availability=available/n,
-                grade=quality/n, repairs=fixes/n, seconds=seconds/n,
-                unit=spend/wins if wins and known else None,
+                grade=quality/n, repairs=fixes/n, seconds=seconds/n, spend=spend, known_cost=known,
+                unit=float(spend/wins) if wins and known else None,
                 confidence="baixa" if n < 10 else "média" if n < 30 else "maior")
 
 
@@ -321,6 +324,17 @@ class Router:
             decision.update(category=group, level=level, reason=(
                 f"{reason} · {len(choices)} elegíveis · evidência {signal:+.2f} · "
                 f"projeção US$ {projected:.6f}" + (" · tools" if "tools" in params else "")), scoped=scoped)
+            prices = entries[model]["pricing"]
+
+            def amount(scenario):
+                return sum((Decimal(str(prices.get(key, 0))) * count for key, count in scenario.items()),
+                           Decimal(0))
+
+            selected_estimate = amount(units)
+            if "input_cache_write" in units:
+                selected_estimate = max(selected_estimate, amount(
+                    dict(units, prompt=0, input_cache_write=0, input_cache_read=units["prompt"])))
+            decision["estimated_usd"] = str(selected_estimate)
         if first or session:
             if len(self.sessions) >= 1024:
                 self.sessions.pop(next(iter(self.sessions)))

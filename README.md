@@ -66,6 +66,28 @@ The router checks compatibility, session affinity, ratings and estimated cost. N
 - Chat, Edit and Apply use chat completions. Agent needs compatible tools. Experimental autocomplete uses /v1/completions with AUTO FREE. Duplicate the YAML block under a new name, use roles [autocomplete] and useLegacyCompletionsEndpoint true. This adapter accepts a text prompt and optional suffix without native FIM. Actual extension behavior needs verification.
 
 <a id="portugues"></a>
+### Usage, model evidence and projects
+
+Open **Uso, modelos e projetos** for Analytics, Model Intelligence, Project Usage and History. Apply filters to refresh a local snapshot. Date ranges use Windows local time and include the last selected day. The date is when usage was recorded. The graphs show up to ten recorded dates or ten models. History displays the latest 500 matching rows. Copy and export use the full loaded filter result. CSV, JSON and Markdown are generated locally, with the application-data `exports` folder offered as the default save location.
+
+- **Usage and costs.** The router keeps the original SQLite records and backs up an existing ledger before extending it. Token totals use the provider total when reported, or input plus output when both are known. Cache and reasoning tokens are subsets. Unknown values are shown separately from zero. Confirmed USD is provider-reported usage, reconciled locally by generation ID when available. Estimates cover route pricing and can overlap confirmed totals. The report also shows estimate-only amounts and counts requests with neither amount. Availability, rate class and cost can differ between the catalog and a particular response. Account balance appears when the existing OpenRouter credentials can read it.
+- **Model evidence.** Compare catalog candidates and models in the filtered ledger. Catalog availability describes candidacy and can differ from actual provider availability or authorization. Public scores are attributed to their reported source, and missing benchmark dates are shown as unknown. Verified task outcomes come from existing reviewed evidence, separately from HTTP delivery. Cost per completed task requires known reviewed costs. Sparse and missing evidence stay visible. Model intelligence does not send new inference requests.
+- **Project binding.** Start a project and copy its generated ID. Configure a **dedicated** Continue profile or another isolated authenticated client to send this value as `x-session-id`. In Continue 2.0.0, set `requestOptions.headers` on the model in the dedicated profile. Use a separate ID for each project that can run concurrently. Back up the Continue configuration before editing. Projects can be paused, resumed or ended. Attribution is captured at dispatch. The router stores a fingerprint of a valid client session ID, plus the manual project ID if it matches an active project. Shared clients with no reliable binding appear under **Unassigned**. Wall-clock session duration and accumulated time waiting for upstream responses are separate. Older records may have no project or inference duration. Exports omit credentials, prompts and source code.
+
+~~~yaml
+requestOptions:
+  headers:
+    x-session-id: REPLACE_WITH_COPIED_PROJECT_ID
+~~~
+
+### Continue rules and private author profile
+
+Open **Regras do Continue** to preview the eight bundled rules. On the verified Continue 2.0.0 installation the manager uses the current home and `.continue/rules`, or the supported layout under `CONTINUE_GLOBAL_DIR`. Confirm installation, updates and removals in the dialog. Existing custom files are protected. Managed replacements are backed up under application data, and modified managed files prompt for confirmation. You can import or export Markdown for a bundle slot, restore a backup or restore the bundled default. Enable and disable add or remove a managed file from discovery. Reload the Continue profile or editor if files are still cached.
+
+Continue applies rules according to the selected profile, mode and context. The design rule uses frontend file globs and the GitHub rule is available to Agent on demand. Rule text in context may consume input tokens. The router does not add a second copy. Unsupported extension versions or directory layouts provide preview and export. [Continue rules documentation](https://docs.continue.dev/customize/deep-dives/rules)
+
+Open **Perfil de autoria** to save private author, contact, documentation language, visibility and license preferences. Fields start blank and are stored in application data. Preview and explicitly export README sections. To apply a license, review the text and choose the Git repository root. Standard terms come from the SPDX license list. For other terms, supply approved text. The dialog can add a README license section and badge, preserves existing contributor text, and backs up reviewed files before changes. Git inspection shows the local branch and sanitized destination. Publication requires separate authorization. The new dialogs use Portuguese labels by default. Set `ECR_UI_LANGUAGE=en` for English labels in the new dialogs.
+
 ## Português brasileiro
 
 O Economic Coding Router conecta o Continue do VS Code ao OpenRouter por uma API local no Windows. Você pode escolher perfis para programação, design, raciocínio e revisão. A classificação roda em Python, sem chamada extra de IA. O supervisor mantém o servidor ativo mesmo se a interface fechar ou falhar.
@@ -120,9 +142,23 @@ O roteador considera compatibilidade, afinidade, notas e custo estimado. Não h�
 - Consulte router.log e server.log em %LOCALAPPDATA%\EconomicCodingRouter. Proteja settings.json, models.json, usage.db, cópias .bak, diagnósticos .corrupt e segredos DPAPI. O campo grace define o encerramento em segundos (1–120), providers restringe provedores e notices ajusta avisos.
 - Chat, Edit e Apply usam chat completions. Agent exige ferramentas compatíveis. O autocomplete experimental usa /v1/completions e AUTO FREE. Para testar, duplique o bloco YAML com outro nome, roles [autocomplete] e useLegacyCompletionsEndpoint true. Aceita prompt e sufixo opcional sem FIM nativo. Falta confirmação no editor real.
 
+### Uso, modelos e projetos
+
+Abra **Uso, modelos e projetos** e aplique os filtros para atualizar o relatório local. As datas usam o horário do Windows e incluem o último dia selecionado. Os gráficos mostram até dez datas registradas ou dez modelos. O histórico exibe as últimas 500 linhas, e a cópia e a exportação em CSV, JSON e Markdown usam todo o conjunto filtrado. Por padrão, os arquivos são sugeridos na pasta `exports` dos dados do aplicativo.
+
+- **Uso e custos.** O SQLite preserva os registros antigos e faz backup antes da migração. Tokens de cache e raciocínio são subconjuntos. Valores ausentes ficam separados de zero. O custo confirmado vem do uso reportado pelo provedor e é reconciliado por geração quando o ID existe. As estimativas podem se sobrepor aos valores confirmados. O relatório também mostra valores apenas estimados e a quantidade de solicitações sem nenhum valor. O saldo aparece quando a credencial tem acesso.
+- **Modelos.** A lista usa candidatos do catálogo e modelos registrados no recorte selecionado. Indica preço, contexto, ferramentas, modalidades, observações locais e evidências públicas disponíveis. Entrega HTTP e sucesso de tarefa verificado são métricas diferentes. O custo por tarefa concluída depende de evidência revisada com custos conhecidos.
+- **Projetos.** Inicie uma sessão e configure um perfil dedicado do Continue para enviar seu ID em `requestOptions.headers.x-session-id`. Faça backup antes de editar a configuração. Use IDs distintos em projetos simultâneos. Sem vínculo válido, o tráfego permanece sem projeto. Pause, retome ou encerre na interface. O relatório separa tempo corrido do tempo acumulado de espera pelas respostas. Os arquivos exportados excluem credenciais, prompts e código-fonte.
+
+### Regras do Continue e perfil de autoria
+
+Abra **Regras do Continue** para visualizar, instalar, editar, ativar, desativar, importar, exportar e restaurar as oito regras. O gerenciador verifica a instalação 2.0.0 e a pasta `.continue/rules`, confirma mudanças e protege regras personalizadas. Backups de regras gerenciadas ficam nos dados do aplicativo. Recarregue o Continue se precisar atualizar a descoberta. A regra de design usa arquivos em contexto. A regra de publicação no GitHub é disponibilizada sob demanda no Agent. Regras incluídas no contexto podem consumir tokens de entrada. [Documentação de regras do Continue](https://docs.continue.dev/customize/deep-dives/rules)
+
+Use **Perfil de autoria** para editar e salvar preferências privadas e gerar uma prévia de assinatura, licença e selo do README. A aplicação de uma licença exige revisão, escolha do repositório e confirmação. Uma seção existente do README deve ser preservada e revisada antes de uma troca. A inspeção Git mostra branch e destino. Enviar mudanças exige autorização separada.
+
 ## Documentation · Documentação
 
-[Architecture / Arquitetura](ARCHITECTURE.md) · [Models / Modelos](MODEL_AUDIT.md) · [Audit / Auditoria](AUDIT_REPORT.md) · [Tests / Testes](TEST_REPORT.md) · [Changes / Alterações](CHANGELOG.md)
+[Architecture / Arquitetura](ARCHITECTURE.md) · [Models / Modelos](MODEL_AUDIT.md) · [Audit / Auditoria](AUDIT_REPORT.md) · [Tests / Testes](TEST_REPORT.md) · [Changes / Alterações](docs/CHANGELOG.md)
 
 **Website:** [https://financeself.jp](https://financeself.jp)
 

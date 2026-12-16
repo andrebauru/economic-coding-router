@@ -226,6 +226,42 @@ class Tests(unittest.TestCase):
             self.assertTrue(server.serial_tools(data))
             self.assertEqual(data["choices"][0]["delta"]["tool_calls"], [{"index":0,"id":"a"}])
 
+    def test_usage_metadata_from_authenticated_client(self):
+        from usage import project_action, read_usage, summarize
+
+        db = self.path / "usage.db"
+        project = project_action(db, "start", name="Mock project")
+        Store("models").save(catalog([entry(A), entry(B)]))
+        payload = (b'{"id":"gen-mock","provider":"Mock provider","usage":'
+                   b'{"cost":0.01234567890123456789,"prompt_tokens":12,"completion_tokens":7,'
+                   b'"total_tokens":19,"prompt_tokens_details":{"cached_tokens":4},'
+                   b'"completion_tokens_details":{"reasoning_tokens":2}}}')
+        forwarded = []
+
+        def mock(request):
+            if request.method != "POST":
+                return self.mock(request)
+            forwarded.append(request.headers.get("x-session-id"))
+            return httpx.Response(200, content=payload)
+
+        server.app.state.transport = httpx.MockTransport(mock)
+        with TestClient(server.app, headers=self.headers) as client:
+            self.assertEqual(client.post("/v1/chat/completions", json=BODY,
+                                         headers={"x-session-id": project}).status_code, 200)
+            self.assertEqual(client.post("/v1/chat/completions", json=BODY).status_code, 200)
+            self.assertEqual(client.post("/v1/chat/completions", json={"messages": []}).status_code, 400)
+        assigned, = read_usage(db, project=project)
+        self.assertEqual(assigned["provider"], "Mock provider")
+        self.assertEqual(assigned["reasoning"], 2)
+        self.assertEqual(assigned["cache_read"], 4)
+        self.assertEqual(assigned["total_tokens"], 19)
+        self.assertIsNotNone(assigned["inference_ms"])
+        self.assertEqual(assigned["confirmed_usd"], "0.01234567890123456789")
+        result = summarize(read_usage(db))
+        self.assertEqual(result["rejected"], 1)
+        self.assertEqual(result["duplicate_generations"], 1)
+        self.assertEqual(forwarded, [None, None])
+
     def test_rate_cooldown(self):
         Store("models").save(catalog([entry(A), entry(B)]))
         with TestClient(server.app, headers=self.headers) as client:
@@ -362,6 +398,7 @@ class Tests(unittest.TestCase):
 
     def test_ui(self):
         import runpy
+        import time
         os.environ["QT_QPA_PLATFORM"] = "offscreen"
         ui = runpy.run_path("router.pyw")
         app = ui["QApplication"].instance() or ui["QApplication"]([])
@@ -376,11 +413,21 @@ class Tests(unittest.TestCase):
             self.assertTrue(window.isVisible())
             window.profile.setCurrentText("AUTO CREATIVE")
             self.assertEqual(Store().value["active"], "AUTO CREATIVE")
-            from PySide6.QtWidgets import QDialog, QTableWidget
+            from PySide6.QtWidgets import QDialog
+
             def inspect_history(dialog):
-                self.assertEqual(len(dialog.findChildren(QTableWidget)), 2)
-                self.assertGreater(dialog.findChildren(QTableWidget)[-1].columnCount(), 5)
-            with patch.object(QDialog, "exec", inspect_history):
+                deadline = time.monotonic() + 5
+                while dialog.running and time.monotonic() < deadline:
+                    app.processEvents()
+                    time.sleep(.01)
+                self.assertFalse(dialog.running)
+                self.assertEqual(dialog.tabs.count(), 4)
+                self.assertGreater(dialog.history.columnCount(), 5)
+                self.assertGreater(dialog.models.columnCount(), 5)
+                self.assertGreater(dialog.projects.columnCount(), 5)
+                self.assertEqual(dialog.chart_kind.count(), 8)
+
+            with patch.object(QDialog, "exec", inspect_history), patch("desktop_tools.DATA", self.path):
                 window.history()
             window.close()
             self.assertTrue(window.isHidden())

@@ -11,6 +11,8 @@ __pycache__/
 *.lock
 config.yaml
 settings.json
+author-v1.json
+continue-rules-v1.json
 models.json
 *.log
 *.err
