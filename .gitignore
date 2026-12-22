@@ -23,3 +23,13 @@ soak-*.md
 .vscode/
 .pytest_cache/
 !evidence/*.csv
+
+# Private workspace artifacts
+/storage/
+/tests/reports/local/
+/tests/reports/screenshots/
+*.logs
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm

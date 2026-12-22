@@ -1,3 +1,24 @@
+# 2026-12-22 · Preview
+
+- Added topic-aware Continue rule synchronization and updated the workspace and storage rules.
+- Added configurable runtime log rotation, compressed archives, bounded detailed health samples, daily summaries, reviewed cleanup and archive restoration.
+- Added process-tree System Health, idle sampling and advisory workspace warnings without altering tool requests.
+- Relocated closed stability evidence and updated the generator and report reader.
+
+# 2026-12-21 · Preview
+
+- Added Continue request validation, catalog-based compatibility checks, local context estimates and bounded upstream error classification. Request rejection and router health are reported independently.
+- Added an explicitly confirmed local YAML Connection Manager for router or OpenRouter Direct configuration, DPAPI-protected backups, verified restoration and sanitized diagnostics.
+- Added two bundled Continue rules and duplicate detection, a storage inventory and rotated log archival, and timestamped stability reports in their dedicated directory.
+- Corrected development launcher and regression paths following the source tree reorganization.
+
+# 2026-12-19 · Preview
+
+- Added a persistent English, Japanese and Brazilian Portuguese desktop language selector, locale catalogs and a more compact dashboard.
+- Added masked OpenRouter key entry with metadata verification and DPAPI storage.
+- Added Japanese documentation and native desktop screenshots. Moved supporting documentation and reports into their corresponding folders.
+- Updated the bundled Project Architecture and GitHub Publishing rules.
+
 # 2026-12-16 · Preview
 
 - Gerenciador de oito regras do Continue com escopo condicional, confirmação de alterações, proteção de arquivos personalizados e backups. / Eight Continue rules with conditional scope, write confirmation, custom-file protection and backups.
